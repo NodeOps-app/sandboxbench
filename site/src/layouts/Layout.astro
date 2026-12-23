@@ -1,0 +1,26 @@
+---
+import "../styles/global.css";
+import { synthetic } from "../lib/data.ts";
+
+const title = "sandboxben.ch: AI sandbox benchmarks";
+const description = "Compare AI agent sandboxes on real builds, startup time, CPU, disk, network and price.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1c2bf0" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    {synthetic && <p class="synthetic">Made-up test data</p>}
+    <slot />
+  </body>
+</html>

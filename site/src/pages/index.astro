@@ -1,0 +1,11 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Sandbox from "../components/Sandbox.tsx";
+import { boardData } from "../lib/data.ts";
+
+const data = boardData();
+---
+
+<Layout>
+  {data.benches.length ? <Sandbox client:load data={data} /> : <main class="empty"><h1>sandboxben.ch</h1><p>No results yet.</p></main>}
+</Layout>

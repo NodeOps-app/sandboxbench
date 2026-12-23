@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+
+node_modules/
+probe/dist/
+site/dist/
+site/.astro/
+.cloudflare/
+
+logs/
+results-local/

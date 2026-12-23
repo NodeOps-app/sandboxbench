@@ -1,0 +1,87 @@
+name: Benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      providers:
+        description: Providers, separated by spaces, or "all"
+        default: all
+      suites:
+        description: Suites, separated by commas
+        default: hardware,core,tasks,resume
+      runs:
+        description: Runs of each suite
+        default: "3"
+
+permissions:
+  contents: write
+
+concurrency: benchmark
+
+jobs:
+  # One job, so every provider is timed from the same machine.
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: probe/go.mod
+          cache: false
+      - run: sh probe/build.sh
+
+      - name: Benchmark
+        # exec, so cancelling reaches the harness and it deletes its sandboxes.
+        run: exec node harness/bench.ts $PROVIDERS --suites "$SUITES" --runs "$RUNS"
+        env:
+          PROVIDERS: ${{ inputs.providers }}
+          SUITES: ${{ inputs.suites }}
+          RUNS: ${{ inputs.runs }}
+          RESULTS_DIR: new
+          BL_API_KEY: ${{ secrets.BL_API_KEY }}
+          BL_WORKSPACE: ${{ secrets.BL_WORKSPACE }}
+          BOAT_API_KEY: ${{ secrets.BOAT_API_KEY }}
+          DAYTONA_API_KEY: ${{ secrets.DAYTONA_API_KEY }}
+          E2B_API_KEY: ${{ secrets.E2B_API_KEY }}
+          FREESTYLE_API_KEY: ${{ secrets.FREESTYLE_API_KEY }}
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          NAMESPACE_TOKEN: ${{ secrets.NAMESPACE_TOKEN }}
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results
+          path: |
+            new/
+            logs/
+
+      - name: Commit the results
+        if: ${{ !cancelled() }}
+        run: |
+          shopt -s nullglob
+          for file in new/*/*.json; do
+            provider=$(basename "$(dirname "$file")")
+            suite=$(basename "$file"); suite=${suite%%-*}
+            mkdir -p "results/$provider"
+            [ -e "old/$provider-$suite" ] || rm -f "results/$provider/$suite"-*.json
+            mkdir -p "old/$provider-$suite"
+            cp "$file" "results/$provider/"
+          done
+          [ -d results ] || exit 0
+          (cd site && node scripts/summary.ts) >> "$GITHUB_STEP_SUMMARY"
+          git add results
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Benchmark results"
+          git pull --rebase
+          git push
