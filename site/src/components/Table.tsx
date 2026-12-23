@@ -25,10 +25,11 @@ interface Props {
   picks: string[];
   pick: (id: string) => void;
   versus: boolean;
+  hidden?: boolean;
 }
 interface Row { key: string; label: string; plan: Plan; sel: Sel; on: boolean; sub: boolean; of?: string }
 
-export default function Table({ data, sel, setSel, order, picks, pick, versus }: Props) {
+export default function Table({ data, sel, setSel, order, picks, pick, versus, hidden }: Props) {
   const { providers, benches } = data;
   const several = benches.filter((b) => b.more.length > 0 || b.price);
   const price = benches.find((b) => b.price)?.price;
@@ -62,7 +63,7 @@ export default function Table({ data, sel, setSel, order, picks, pick, versus }:
   });
 
   return (
-    <div class="sheet" style={{ "--n": providers.length }} data-many={providers.length > 12 ? "" : undefined}>
+    <div class="sheet" hidden={hidden} style={{ "--n": providers.length }} data-many={providers.length > 12 ? "" : undefined}>
       <table>
         <thead>
           <tr>

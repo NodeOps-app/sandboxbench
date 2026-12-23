@@ -244,6 +244,11 @@ export default function Sandbox({ data }: { data: BoardData }) {
   const extra = bench.more.filter((x) => !bench.steps?.some((s) => s.key === x.key));
   const first = byId(picks[0] ?? providers[0].id);
 
+  // Stays on the page in the Sand view, so search engines can read every result.
+  const spare = useMemo(() => {
+    const sel = { bench: benches[0].id, steps: [] };
+    return <Table key="spare" hidden data={data} sel={sel} setSel={setSel} order={planFor({ bench: benches[0], steps: [] }, providers).order} picks={[]} pick={() => {}} versus={false} />;
+  }, [data]);
   const links = (
     <div class="links">
       <button type="button" onClick={() => about.current?.showModal()}>How it's tested</button>
@@ -375,8 +380,8 @@ export default function Sandbox({ data }: { data: BoardData }) {
           </ol>
         </div>
 
-      {view === "table" && <>
-        <Table data={data} sel={sel} setSel={setSel} order={plan.order} picks={picks} pick={pick} versus={versus} />
+      {view === "sand" ? spare : <>
+        <Table key="table" data={data} sel={sel} setSel={setSel} order={plan.order} picks={picks} pick={pick} versus={versus} />
         {links}
       </>}
 

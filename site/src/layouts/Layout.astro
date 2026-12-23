@@ -1,9 +1,32 @@
 ---
 import "../styles/global.css";
-import { synthetic } from "../lib/data.ts";
+import type { BoardData } from "../lib/data.ts";
+import { synthetic, updated } from "../lib/data.ts";
 
-const title = "sandboxben.ch: AI sandbox benchmarks";
-const description = "Compare AI agent sandboxes on real builds, startup time, CPU, disk, network and price.";
+const { providers, benches } = Astro.props as BoardData;
+const title = "AI sandbox benchmarks: E2B, Daytona, Modal, Vercel Sandbox";
+const shared = "sandboxben.ch: AI sandbox benchmarks";
+const names = new Intl.ListFormat("en").format(providers.map((p) => p.name));
+const description = `Startup time, real builds, CPU, disk, network and price${names && ` for ${names}`}.`;
+// Every ?bench= and ?vs= link is this same page.
+const url = new URL("/", Astro.site).href;
+const image = new URL("/og.png", Astro.site).href;
+const about = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: "sandboxben.ch", alternateName: "SandboxBench", url },
+    {
+      "@type": "Dataset",
+      name: "SandboxBench: AI agent sandbox benchmarks",
+      description,
+      url,
+      dateModified: updated ?? undefined,
+      isAccessibleForFree: true,
+      variableMeasured: benches.map((b) => b.label),
+      distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: new URL("/data.json", Astro.site).href },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -16,8 +39,18 @@ const description = "Compare AI agent sandboxes on real builds, startup time, CP
     <meta name="theme-color" content="#1c2bf0" />
     <script is:inline>document.documentElement.classList.add("js");</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta property="og:title" content={title} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="sandboxben.ch" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={shared} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Glass boxes filled with coloured sand to different heights" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(about).replaceAll("<", "\\u003c")} />
   </head>
   <body>
     {synthetic && <p class="synthetic">Made-up test data</p>}
