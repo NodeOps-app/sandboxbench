@@ -1,0 +1,59 @@
+{
+  "provider": "modal",
+  "suite": "core",
+  "started_at": "2026-12-23T22:53:40Z",
+  "size": "up to 4 vCPU / 8 GiB (requests 0.125 cores / 128 MiB)",
+  "region": null,
+  "api": { "create_ms": 277.5, "ready_ms": 1079.2, "delete_ms": 260.6 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 11.6,
+    "machine": {
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "4.19.0-gvisor",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "AMD EPYC 9V33X 96-Core Processor (Genoa, Zen 4)",
+        "brand": "AMD EPYC 9V33X 96-Core Processor",
+        "brand_generic": false,
+        "vendor": "AuthenticAMD",
+        "family": 25,
+        "model": 17,
+        "stepping": 0,
+        "uarch": "Zen 4",
+        "codename": "Genoa",
+        "line": "AMD EPYC 9004",
+        "hypervisor": "Microsoft Hv",
+        "features": ["avx2", "avx512f", "avx512_bf16", "sha_ni", "vaes", "vpclmulqdq"],
+        "measured_ghz": 3.39,
+        "reported_mhz": 3682.409
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 4,
+      "memory_bytes": 8589934592,
+      "memory_limit_bytes": 8589934592,
+      "swap_bytes": 0,
+      "disk_type": "overlay",
+      "disk_gb": 549.76,
+      "disk_free_gb": 549.75,
+      "cgroup_version": 1,
+      "clocksource": "",
+      "uptime_s": 2.56,
+      "root": true,
+      "sudo": false,
+      "docker": false,
+      "kvm": false,
+      "systemd": false
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 138.71,
+      "round_ms_min": 121.38,
+      "round_ms_max": 160.16,
+      "parts_ms": { "compress": 53.27, "parse": 24.36, "search": 37.18, "sort": 20.23 },
+      "checksum": 2597509
+    }
+  }
+}
