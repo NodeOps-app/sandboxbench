@@ -34,7 +34,7 @@ export interface Load {
   gb: number;
 }
 export const perHour = (p: Price, { cpus, gb }: Load) => Number((p.hour + cpus * (p.cpuHour ?? 0) + gb * (p.gbHour ?? 0)).toFixed(6));
-export function cost(p: Price, seconds: number[], load: Load): number {
-  const billed = p.minutes ? seconds.map((s) => 60 * Math.max(1, Math.floor(s / 60) + (s % 60 > 15 ? 1 : 0))) : seconds;
-  return (billed.reduce((a, s) => a + s, 0) / 3600) * perHour(p, load);
+export function cost(p: Price, seconds: number, load: Load): number {
+  const billed = p.minutes ? 60 * Math.max(1, Math.floor(seconds / 60) + (seconds % 60 > 15 ? 1 : 0)) : seconds;
+  return (billed / 3600) * perHour(p, load);
 }

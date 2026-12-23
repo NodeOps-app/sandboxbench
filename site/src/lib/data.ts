@@ -123,19 +123,7 @@ const back: Get = (p) => {
   if (mine.some((r) => !r.how)) return unavailable("can't pause", "Sandboxes can't be stopped, only deleted.");
   return { status: "failed", label: "failed", text: `The app did not come back.${sentence(mine.map((r) => r.reason ?? r.cycles.find((c) => c.error)?.error).find(Boolean))}` };
 };
-/** If it can't pause, coming back means a new sandbox with the app set up again. */
 const cannotPause = (p: string) => results(p, "resume").some((r) => !r.how);
-const backOrAgain: Get = (p) => {
-  if (!cannotPause(p)) return back(p);
-  const start = ready(p);
-  const setup = median(
-    results(p, "resume").map((r) => {
-      const times = ["web_install", "setup_postgres", "postgres_start", "postgres_load", "app_start"].map((n) => r.setup.find((s) => s.name === n && s.status === "ok")?.seconds);
-      return times.every((t) => typeof t === "number") ? times.reduce((a, t) => a + t, 0) : null;
-    }),
-  );
-  return typeof start === "number" && setup !== null ? start + setup : back(p);
-};
 
 interface Measure extends MeasureData {
   get: Get;
@@ -163,16 +151,15 @@ const OVERALL = [
   seconds("job_shell", "150 shell commands", steps("shell_inside")),
   seconds("job_web", "Next.js dev + build", web),
   seconds("job_django", "Postgres + Django tests", django),
-  seconds("job_resume", "Resume", backOrAgain),
 ];
 const WORK = ["vue_clone", "vue_install", "shell_inside", ...keys(WEB), ...keys(DJANGO)];
-/** SandboxBench for each run on its own. Start and resume are measured separately, so those are medians. */
+/** SandboxBench for each run on its own. Start is measured separately, so that's the median. */
 const eachRun = (p: string) => {
-  const around = (ready(p) as number) + (backOrAgain(p) as number);
+  const start = ready(p) as number;
   return results(p, "tasks")
     .map((r) => WORK.map((n) => r.steps.find((s) => s.name === n && s.status === "ok")?.seconds))
     .filter((t): t is number[] => t.every((x) => typeof x === "number"))
-    .map((t) => t.reduce((a, x) => a + x, around));
+    .map((t) => t.reduce((a, x) => a + x, start));
 };
 const overall: Get = (p) => {
   const times = OVERALL.map((m) => m.get(p));
@@ -199,13 +186,11 @@ const runCost: Get = (p) => {
   const time = overall(p);
   if (!PRICES[p]) return noPrice;
   if (typeof time !== "number") return time;
-  // If it can't stop, resume happens in a second sandbox.
-  const second = cannotPause(p) ? (backOrAgain(p) as number) : 0;
   const used = load(p);
   if (!used) return null;
   // Billing by the minute rounds every run up on its own, so price them one by one.
   const totals = PRICES[p].minutes ? eachRun(p) : [];
-  const costs = (totals.length ? totals : [time]).map((t) => cost(PRICES[p], second ? [t - second, second] : [t], used));
+  const costs = (totals.length ? totals : [time]).map((t) => cost(PRICES[p], t, used));
   return (costs.reduce((a, c) => a + c, 0) / costs.length) * RUNS;
 };
 const hourPrice: Get = (p) => {
@@ -240,8 +225,8 @@ const BENCHES: Bench[] = [
     label: "SandboxBench",
     main: total("job", "SandboxBench", overall),
     parts: OVERALL,
-    what: "Total time for six workloads on 4 vCPU and 8 GB.",
-    note: `The total adds up the median time of each part, with no weighting. Docker is left out because some providers don't support it.${ids.some(cannotPause) ? " If a sandbox can't sleep or stop, resume is the time to set the app up again in a new one." : ""}`,
+    what: "Time to start a sandbox and run four workloads on 4 vCPU and 8 GB.",
+    note: "The total adds up the median time of each part, with no weighting. Docker is left out because some providers don't support it.",
   },
   {
     id: "price",
