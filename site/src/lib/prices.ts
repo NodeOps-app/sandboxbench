@@ -19,7 +19,7 @@ export const PRICES: Record<string, Price> = {
   boat: { hour: 0.036, monthly: 20, stopped: 0, source: "https://docs.boat.dev/pricing" },
   e2b: { hour: (CPUS * 0.000014 + GB * 0.0000045) * 3600, stopped: 0, source: "https://e2b.dev/pricing" },
   daytona: { hour: CPUS * 0.0504 + GB * 0.0162, stopped: 0.000108 * MONTH, source: "https://www.daytona.io/pricing" },
-  // Bills the 2 cores and 8 GB we reserve, or more if more is used. Each busy vCPU counts as a core.
+  // Bills the CPU and memory we request, or more if more is used. Each busy vCPU counts as a core.
   modal: { hour: 0, cpuHour: 0.00003942 * 3600, gbHour: 0.00000667 * 3600, stopped: "not listed", source: "https://modal.com/pricing" },
   vercel: { hour: GB * 0.0212, cpuHour: 0.128, monthly: 20, stopped: 0.08, source: "https://vercel.com/docs/sandbox/pricing" },
   sprites: { hour: 0, cpuHour: 0.0385, gbHour: 0.021875, stopped: 0.000027 * MONTH, source: "https://fly.io/sprites/" },

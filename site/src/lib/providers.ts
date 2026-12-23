@@ -12,7 +12,7 @@ const PROVIDERS: Record<string, Omit<Provider, "id">> = {
   daytona: { name: "Daytona", url: "https://daytona.io", plan: "large container, 4 vCPU, 8 GiB", logo: "daytona.png" },
   e2b: { name: "E2B", url: "https://e2b.dev", plan: "4 vCPU, 8 GB", logo: "e2b.png" },
   freestyle: { name: "Freestyle", url: "https://freestyle.sh", plan: "ubuntu, 4 vCPU, 8 GiB", logo: "freestyle.png" },
-  modal: { name: "Modal", url: "https://modal.com", plan: "2 cores (4 vCPU), 8 GiB", logo: "modal.svg" },
+  modal: { name: "Modal", url: "https://modal.com", plan: "4 vCPU, 8 GiB", logo: "modal.svg" },
   namespace: { name: "Namespace", url: "https://namespace.so", plan: "Devbox, 4 vCPU, 8 GB", logo: "namespace.svg" },
   sprites: { name: "Sprites", url: "https://sprites.dev", plan: "4 CPUs, 8 GiB", logo: "sprites.png" },
   vercel: { name: "Vercel Sandbox", url: "https://vercel.com/docs/vercel-sandbox", plan: "4 vCPU, 8 GB", logo: "vercel.png" },
