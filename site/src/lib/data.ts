@@ -165,6 +165,15 @@ const OVERALL = [
   seconds("job_django", "Postgres + Django tests", django),
   seconds("job_resume", "Resume", backOrAgain),
 ];
+const WORK = ["vue_clone", "vue_install", "shell_inside", ...keys(WEB), ...keys(DJANGO)];
+/** SandboxBench for each run on its own. Start and resume are measured separately, so those are medians. */
+const eachRun = (p: string) => {
+  const around = (ready(p) as number) + (backOrAgain(p) as number);
+  return results(p, "tasks")
+    .map((r) => WORK.map((n) => r.steps.find((s) => s.name === n && s.status === "ok")?.seconds))
+    .filter((t): t is number[] => t.every((x) => typeof x === "number"))
+    .map((t) => t.reduce((a, x) => a + x, around));
+};
 const overall: Get = (p) => {
   const times = OVERALL.map((m) => m.get(p));
   const i = times.findIndex((t) => typeof t !== "number");
@@ -174,7 +183,6 @@ const overall: Get = (p) => {
 };
 
 const RUNS = 1000;
-const WORK = ["vue_clone", "vue_install", "shell_inside", ...keys(WEB), ...keys(DJANGO)];
 /** Averages over the timed steps. Vercel has no usage per step, so there it's the CPU time we measured. */
 function load(p: string): Load | undefined {
   const { cpuHour, gbHour } = PRICES[p];
@@ -194,7 +202,11 @@ const runCost: Get = (p) => {
   // If it can't stop, resume happens in a second sandbox.
   const second = cannotPause(p) ? (backOrAgain(p) as number) : 0;
   const used = load(p);
-  return used ? cost(PRICES[p], second ? [time - second, second] : [time], used) * RUNS : null;
+  if (!used) return null;
+  // Billing by the minute rounds every run up on its own, so price them one by one.
+  const totals = PRICES[p].minutes ? eachRun(p) : [];
+  const costs = (totals.length ? totals : [time]).map((t) => cost(PRICES[p], second ? [t - second, second] : [t], used));
+  return (costs.reduce((a, c) => a + c, 0) / costs.length) * RUNS;
 };
 const hourPrice: Get = (p) => {
   if (!PRICES[p]) return noPrice;
@@ -237,7 +249,7 @@ const BENCHES: Bench[] = [
     main: measure("cost", "1,000 runs", "$", 2, runCost),
     more: [measure("hour", "Price per hour", "$", 3, hourPrice)],
     what: `Cost of running the whole benchmark 1,000 times with 4 vCPU and 8 GB. Prices are from ${checked}.`,
-    note: "Cost is the price per hour multiplied by the SandboxBench time. Modal, Sprites and Vercel Sandbox charge for what you use, so their price per hour is the average while the benchmark ran. It's based on the usage Modal and Sprites billed us for, and on the CPU time we measured on Vercel Sandbox. Namespace bills by the minute. Free credits, discounts and storage while running aren't included. Anything you use counts towards the monthly minimum.",
+    note: "Cost is the price per hour multiplied by the SandboxBench time. Modal, Sprites and Vercel Sandbox charge for what you use, so their price per hour is the average while the benchmark ran. It's based on the usage Modal and Sprites billed us for, and on the CPU time we measured on Vercel Sandbox. Namespace bills by the minute, so its cost is the average of its runs. Free credits, discounts and storage while running aren't included. Anything you use counts towards the monthly minimum.",
   },
   {
     id: "shell",

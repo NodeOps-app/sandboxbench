@@ -48,11 +48,11 @@
   .app[data-view="table"] { grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "left head" "sheet sheet" "links links"; }
   .left { grid-area: left; display: flex; flex-direction: column; min-height: 0; }
   @media (min-width: 900px) { body:has(.synthetic) .app { height: calc(100dvh - 33px); } }
-  .top h1 { font-size: 27px; font-weight: 900; font-stretch: 112%; line-height: 1; letter-spacing: -.02em; }
+  .top h1 { font-size: var(--title); font-weight: 900; font-stretch: 112%; line-height: 1; letter-spacing: -.02em; }
   .top h1 a { text-decoration: none; }
   .top p { margin-top: 8px; color: var(--color-pale); }
-  .top { position: relative; padding-right: 44px; }
-  .github { position: absolute; top: -8px; right: -8px; width: 44px; height: 44px; display: grid; place-items: center; }
+  .top { --title: 27px; position: relative; padding-right: 44px; }
+  .github { position: absolute; top: calc(var(--title) * .39 - 22px); right: -10px; width: 44px; height: 44px; display: grid; place-items: center; }
   .github svg { width: 24px; height: 24px; fill: var(--color-pale); stroke: none; }
   .github:hover svg { fill: #fff; }
 
@@ -242,7 +242,7 @@
 
   @media (max-width: 1180px) {
     .app { --side: 250px; --gap: 26px; }
-    .top h1 { font-size: 21px; }
+    .top { --title: 21px; }
     .head { grid-template: auto auto auto auto / minmax(0, 1fr); grid-template-areas: "title" "what" "controls" "chips"; }
   }
   @media (max-width: 899px) {
@@ -253,7 +253,7 @@
     .head { order: 2; }
     .arena, .sheet { order: 3; }
     .rail, .app > .links { order: 4; }
-    .top h1 { font-size: 22px; }
+    .top { --title: 22px; }
     .top p { margin-top: 5px; font-size: 13px; font-stretch: 90%; }
     .head { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
     .head h2 { height: 84px; line-height: 1; white-space: normal; text-wrap: balance; font-stretch: 105%; }
