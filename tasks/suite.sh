@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs in the sandbox: bash suite.sh <outdir> [rust|django|docker|web|vue|shell|app ...]
 # Tools are pinned and installed in ~/sbx, so every provider does the same work.
-# results.tsv: step status seconds user% system% iowait% steal% idle% reason ("-" = no value)
+# results.tsv: step status seconds user% system% iowait% steal% idle% start reason ("-" = no value)
 
 # Alpine has only sh: install bash and start over.
 if [ -z "${BASH_VERSION:-}" ]; then
@@ -20,7 +20,7 @@ if [ -z "${BASH_VERSION:-}" ]; then
   mkdir -p "$o"
   : >"$o/log.txt"
   echo "[$(date +%T)] no bash in the image, and it could not be installed" >"$o/progress.txt"
-  printf 'setup_base\tunavailable\t-\t-\t-\t-\t-\t-\tbash is not in the image and could not be installed\n' >"$o/results.tsv"
+  printf 'setup_base\tunavailable\t-\t-\t-\t-\t-\t-\t-\tbash is not in the image and could not be installed\n' >"$o/results.tsv"
   echo "kernel: $(uname -srm)" >"$o/machine.txt"
   date +%s >"$o/done"
   exit 1
@@ -158,7 +158,7 @@ emit() {
   echo "${line%$'\t'}" >>"$RES" 2>/dev/null || { rm -rf "$W"; echo "${line%$'\t'}" >>"$RES"; }
 }
 not_run() {   # step  skipped|unavailable  reason
-  emit "$1" "$2" - - - - - - "$3"
+  emit "$1" "$2" - - - - - - - "$3"
   say "--- $1 $2: $3"
 }
 
@@ -265,7 +265,7 @@ step() {
   }')
   EXTRA_S=0
   # shellcheck disable=SC2086
-  emit "$name" $status $nums "$reason"
+  emit "$name" $status $nums "$t0" "$reason"
   say "<<< $name exit=$rc ${nums%% *}s${reason:+ ($status: $reason)}"
   [ $status = ok ]
 }
@@ -277,7 +277,7 @@ group() {
     if [ -n "$how" ]; then
       not_run "$s" $how "$why"
     elif ! step "$s"; then
-      IFS=$'\t' read -r _ how _ _ _ _ _ _ why < <(tail -1 "$RES")
+      IFS=$'\t' read -r _ how _ _ _ _ _ _ _ why < <(tail -1 "$RES")
       [ "$how" = unavailable ] || { how=skipped; why="$s did not succeed"; }
     fi
   done
@@ -689,7 +689,7 @@ EXTRA_S=${SBX_BASH_S:-0}
 STILL_MISSING="" BASE_STATUS="" BASE_REASON=""
 if ! step setup_base; then
   STILL_MISSING=$(missing | tr '\n' ' ')
-  IFS=$'\t' read -r _ BASE_STATUS _ _ _ _ _ _ BASE_REASON < <(tail -1 "$RES")
+  IFS=$'\t' read -r _ BASE_STATUS _ _ _ _ _ _ _ BASE_REASON < <(tail -1 "$RES")
   [ "$BASE_STATUS" = unavailable ] || BASE_STATUS=skipped
 fi
 

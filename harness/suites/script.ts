@@ -68,10 +68,11 @@ export async function runScript({ p, h, log }: Sandbox, groups: string[]): Promi
 export function parseSteps(tsv: string): Step[] {
   const num = (x: string | undefined) => (x === undefined || x === "-" ? null : Number(x));
   return tsv.split("\n").filter(Boolean).map((line) => {
-    const [name, status, seconds, user, system, iowait, steal, idle, reason] = line.split("\t");
+    const [name, status, seconds, user, system, iowait, steal, idle, start, reason] = line.split("\t");
     return {
       name,
       status: status as Step["status"],
+      ...(num(start) !== null && { started_at: new Date(Number(start) * 1000).toISOString() }),
       seconds: num(seconds),
       cpu_pct: num(user) === null ? null : { user: Number(user), system: Number(system), iowait: Number(iowait), steal: Number(steal), idle: Number(idle) },
       ...(reason?.trim() && { reason: reason.trim() }),

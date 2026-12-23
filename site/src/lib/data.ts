@@ -1,6 +1,6 @@
 import { resolve } from "node:path";
 import { loadRuns, type Results, type Step, type StepStatus, type Suite } from "../../../harness/results.ts";
-import { CHECKED, cost, fullHour, PRICES } from "./prices.ts";
+import { CHECKED, cost, CPUS, type Load, perHour, PRICES } from "./prices.ts";
 import { type Provider, providerInfo } from "./providers.ts";
 import { sessionCommands } from "./session.ts";
 
@@ -174,18 +174,17 @@ const overall: Get = (p) => {
 };
 
 const RUNS = 1000;
-/** Share of the CPU kept busy, 0 to 1. */
-function busy(p: string): number | undefined {
-  let wall = 0;
-  let used = 0;
-  for (const name of ["vue_clone", "vue_install", "shell_inside", ...keys(WEB), ...keys(DJANGO)]) {
-    const ran = results(p, "tasks").map((r) => r.steps.find((s) => s.name === name)).filter((s) => s?.status === "ok" && s.cpu_pct);
-    if (!ran.length) continue;
-    const time = median(ran.map((s) => s!.seconds))!;
-    wall += time;
-    used += (time * median(ran.map((s) => s!.cpu_pct!.user + s!.cpu_pct!.system))!) / 100;
-  }
-  return wall ? used / wall : undefined;
+const WORK = ["vue_clone", "vue_install", "shell_inside", ...keys(WEB), ...keys(DJANGO)];
+/** Averages over the timed steps. Vercel has no usage per step, so there it's the CPU time we measured. */
+function load(p: string): Load | undefined {
+  const { cpuHour, gbHour } = PRICES[p];
+  if (!cpuHour) return { cpus: 0, gb: 0 };
+  const ran = results(p, "tasks").flatMap((r) => r.steps).filter((s) => WORK.includes(s.name) && s.status === "ok" && (gbHour ? s.billed : s.cpu_pct));
+  const sum = (get: (s: Step) => number) => ran.reduce((a, s) => a + get(s), 0);
+  const time = sum((s) => s.seconds!);
+  if (!time) return undefined;
+  const cpu = (s: Step) => s.billed?.cpu_s ?? (s.seconds! * CPUS * (s.cpu_pct!.user + s.cpu_pct!.system)) / 100;
+  return { cpus: sum(cpu) / time, gb: sum((s) => s.billed?.memory_gb_s ?? 0) / time };
 }
 const noPrice = unavailable("not listed", "No public price for this size.");
 const runCost: Get = (p) => {
@@ -194,8 +193,13 @@ const runCost: Get = (p) => {
   if (typeof time !== "number") return time;
   // If it can't stop, resume happens in a second sandbox.
   const second = cannotPause(p) ? (backOrAgain(p) as number) : 0;
-  const usd = cost(PRICES[p], second ? [time - second, second] : [time], busy(p));
-  return usd === undefined ? null : usd * RUNS;
+  const used = load(p);
+  return used ? cost(PRICES[p], second ? [time - second, second] : [time], used) * RUNS : null;
+};
+const hourPrice: Get = (p) => {
+  if (!PRICES[p]) return noPrice;
+  const used = load(p);
+  return used ? perHour(PRICES[p], used) : null;
 };
 function stoppedPrice(p: string): string {
   const s = PRICES[p]?.stopped ?? "not listed";
@@ -231,9 +235,9 @@ const BENCHES: Bench[] = [
     id: "price",
     label: "Price",
     main: measure("cost", "1,000 runs", "$", 2, runCost),
-    more: [measure("hour", "Price per hour", "$", 3, (p) => (PRICES[p] ? fullHour(PRICES[p]) : noPrice))],
-    what: `Cost of running the whole benchmark 1,000 times, at list prices for 4 vCPU and 8 GB on ${checked}.`,
-    note: "Cost is the hourly price multiplied by the SandboxBench time. Vercel Sandbox and Sprites only charge for the CPU you use, so their cost is based on the CPU time we measured, and their hourly price assumes all 4 vCPUs are busy. Sprites also charges for the memory you use. We don't measure that, so we count all 8 GB and the real cost may be lower. Namespace bills by the minute. Free credits, discounts and storage while running aren't included. Anything you use counts towards the monthly minimum.",
+    more: [measure("hour", "Price per hour", "$", 3, hourPrice)],
+    what: `Cost of running the whole benchmark 1,000 times with 4 vCPU and 8 GB. Prices are from ${checked}.`,
+    note: "Cost is the price per hour multiplied by the SandboxBench time. Modal, Sprites and Vercel Sandbox charge for what you use, so their price per hour is the average while the benchmark ran. It's based on the usage Modal and Sprites billed us for, and on the CPU time we measured on Vercel Sandbox. Namespace bills by the minute. Free credits, discounts and storage while running aren't included. Anything you use counts towards the monthly minimum.",
   },
   {
     id: "shell",

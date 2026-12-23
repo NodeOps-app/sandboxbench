@@ -51,6 +51,10 @@
   .top h1 { font-size: 27px; font-weight: 900; font-stretch: 112%; line-height: 1; letter-spacing: -.02em; }
   .top h1 a { text-decoration: none; }
   .top p { margin-top: 8px; color: var(--color-pale); }
+  .top { position: relative; padding-right: 44px; }
+  .github { position: absolute; top: -8px; right: -8px; width: 44px; height: 44px; display: grid; place-items: center; }
+  .github svg { width: 24px; height: 24px; fill: var(--color-pale); stroke: none; }
+  .github:hover svg { fill: #fff; }
 
   .views { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; flex: none; }
   .switch { display: flex; padding: 3px; background: var(--color-deep); border-radius: 6px; }
@@ -238,7 +242,7 @@
 
   @media (max-width: 1180px) {
     .app { --side: 250px; --gap: 26px; }
-    .top h1 { font-size: 24px; }
+    .top h1 { font-size: 21px; }
     .head { grid-template: auto auto auto auto / minmax(0, 1fr); grid-template-areas: "title" "what" "controls" "chips"; }
   }
   @media (max-width: 899px) {

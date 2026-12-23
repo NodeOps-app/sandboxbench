@@ -106,4 +106,14 @@ export const sprites: Adapter = {
   async destroy(h) {
     await http(`${API}/sprites/${h.id}`, { method: "DELETE", headers: headers() }, "sprites delete");
   },
+
+  async usage(h, from, to) {
+    const q = new URLSearchParams({ start: from.toISOString(), end: to.toISOString(), interval: `${Math.ceil((+to - +from) / 1e6)}s` });
+    const r = await http(`${API}/usage/${h.id}?${q}`, { headers: headers() }, "sprites usage");
+    // At most 1,000 buckets. Some are never recorded and come back as 0, so scale up from the rest.
+    const seen = r.usage.filter((u: any) => u.reserved_memory_byte_sec);
+    const sum = (get: (u: any) => number) => seen.reduce((n: number, u: any) => n + get(u), 0);
+    const scale = (+to - +from) / sum((u) => Date.parse(u.end) - Date.parse(u.start));
+    return seen.length ? { cpu_s: sum((u) => u.cpu_time_sec) * scale, memory_gb_s: (sum((u) => u.reserved_memory_byte_sec) / 2 ** 30) * scale } : undefined;
+  },
 };

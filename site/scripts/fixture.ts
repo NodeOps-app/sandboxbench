@@ -24,7 +24,7 @@ for (let i = 0; i < count; i++) {
   const slow = 0.6 + random() * 1.4;
   const near = (x: number) => Math.round(x * slow * (0.95 + random() * 0.1) * 100) / 100;
   const dist = (x: number) => ({ n: 10, min: near(x * 0.8), p50: near(x), p95: near(x * 1.4), p99: near(x * 1.8), max: near(x * 2) });
-  const step = (name: string): Step => ({ name, status: "ok", seconds: near(SECONDS[name]), cpu_pct: { user: 40, system: 10, iowait: 2, steal: 0, idle: 48 } });
+  const step = (name: string): Step => ({ name, status: "ok", seconds: near(SECONDS[name]), cpu_pct: { user: 40, system: 10, iowait: 2, steal: 0, idle: 48 }, billed: { cpu_s: near(SECONDS[name] * 2.2), memory_gb_s: near(SECONDS[name] * 2.5) } });
   const machine = { cpu: { name: "Made-up CPU", brand: "Made-up CPU", brand_generic: false, measured_ghz: 3.5 }, docker: i % 2 === 0, kvm: i % 3 === 0 };
   const base = { probe_version: "0", seconds: 1, machine, one_core: { round_ms: near(110) } };
 

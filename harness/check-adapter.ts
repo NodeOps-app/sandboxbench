@@ -1,6 +1,6 @@
 // Tries every method of an adapter on a real sandbox: node harness/check-adapter.ts <provider>
 import { loadAdapter } from "./adapters/index.ts";
-import { Unsupported } from "./adapters/types.ts";
+import { type Handle, Unsupported } from "./adapters/types.ts";
 import { logger, sleep } from "./lib.ts";
 import { withSandbox } from "./sandbox.ts";
 
@@ -10,6 +10,7 @@ const check = (what: string, ok: boolean, saw: unknown = "") => {
   if (!ok) failed++;
   console.log(ok ? "ok    " : "FAILED", what, saw);
 };
+let busy: { h: Handle; from: Date; to: Date } | undefined;
 const text = (b: Uint8Array | null) => b && Buffer.from(b).toString();
 
 const { api } = await withSandbox(p, "check", logger(p.name), async ({ h }) => {
@@ -32,6 +33,12 @@ const { api } = await withSandbox(p, "check", logger(p.name), async ({ h }) => {
   check("and the command carries on", text(await p.readFile(h, `${home}/d2`)) === "done\n");
   console.log("status", await p.status(h));
 
+  if (p.usage) {
+    const from = new Date();
+    await p.exec(h, "timeout 20 sh -c 'while :; do :; done'", 60);
+    busy = { h: { ...h }, from, to: new Date() };
+  }
+
   if (p.sleepNow) {
     await p.exec(h, "echo x > /dev/shm/m", 30);
     await p.sleepNow(h);
@@ -49,5 +56,12 @@ const { api } = await withSandbox(p, "check", logger(p.name), async ({ h }) => {
   }
 });
 check("destroy", api.delete_ms !== null, `${api.delete_ms} ms`);
+if (busy) {
+  console.log("waiting for the billed usage, up to 7 min");
+  const { h, from, to } = busy;
+  let u;
+  for (let i = 0; i < 14 && !((u = await p.usage!(h, from, to))?.cpu_s); i++) await sleep(30_000);
+  check("usage counts a CPU that was busy for 20 s", !!u && u.cpu_s > 15 && u.memory_gb_s > 0, u);
+}
 console.log(failed ? `${failed} failed` : "all passed");
 process.exitCode = failed ? 1 : 0;

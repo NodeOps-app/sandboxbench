@@ -1,3 +1,5 @@
+import type { Usage } from "../results.ts";
+
 export interface ExecResult {
   exitCode: number | null;
   stdout: string;
@@ -28,6 +30,8 @@ export interface Adapter {
   /** null if the file doesn't exist. */
   readFile(h: Handle, path: string): Promise<Uint8Array | null>;
   destroy(h: Handle): Promise<void>;
+  /** For providers that charge by use: what they billed in this time. Works on a deleted sandbox, a few minutes later. */
+  usage?(h: Handle, from: Date, to: Date): Promise<Usage | undefined>;
 }
 
 export class Unsupported extends Error {}

@@ -76,6 +76,7 @@ class Message {
   bytes(f: number) { return (this.fields.get(f) as Buffer | undefined) ?? Buffer.alloc(0); }
   str(f: number) { return this.bytes(f).toString("utf8"); }
   num(f: number) { return this.fields.get(f) as number | undefined; }
+  double(f: number) { return this.fields.has(f) ? this.bytes(f).readDoubleLE() : 0; }
   msg(f: number) { return new Message(this.bytes(f)); }
 }
 
@@ -466,5 +467,14 @@ export const modal: Adapter = {
   async destroy(h) {
     await terminate(h.id);
     for (const image of states.get(h)?.snapshots ?? []) await retrying(() => control("ImageDelete", pb([1, image])));
+  },
+
+  async usage(h, from, to) {
+    const time = (d: Date) => pb([1, Math.floor(+d / 1000)], [2, (+d % 1000) * 1e6]);
+    const r = await retrying(() => control("SandboxGetStats", pb([1, h.id], [2, time(from)], [3, time(to)])));
+    // It counts whole samples of about 2 s, so scale to the time asked for.
+    const covered = r.double(6) * HOUR;
+    const scale = (+to - +from) / 1000 / covered;
+    return covered ? { cpu_s: r.double(7) * scale, memory_gb_s: r.double(8) * scale } : undefined;
   },
 };

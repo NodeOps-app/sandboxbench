@@ -2,8 +2,10 @@
 export const CHECKED = "2026-12-22";
 export interface Price {
   hour: number;
-  /** On top, per hour of CPU used. */
+  /** On top, per hour of CPU billed. */
   cpuHour?: number;
+  /** On top, per hour and GB of memory billed. */
+  gbHour?: number;
   /** Billed per minute, at least 1. Up to 15 s over is free. */
   minutes?: boolean;
   monthly?: number;
@@ -11,26 +13,28 @@ export interface Price {
   source: string;
 }
 const MONTH = 730; // hours
-const CPUS = 4;
+export const CPUS = 4;
 const GB = 8;
 export const PRICES: Record<string, Price> = {
   boat: { hour: 0.036, monthly: 20, stopped: 0, source: "https://docs.boat.dev/pricing" },
   e2b: { hour: (CPUS * 0.000014 + GB * 0.0000045) * 3600, stopped: 0, source: "https://e2b.dev/pricing" },
   daytona: { hour: CPUS * 0.0504 + GB * 0.0162, stopped: 0.000108 * MONTH, source: "https://www.daytona.io/pricing" },
-  // Per second: a core (2 vCPU) and a GiB.
-  modal: { hour: ((CPUS / 2) * 0.00003942 + GB * 0.00000667) * 3600, stopped: "not listed", source: "https://modal.com/pricing" },
+  // Bills the 2 cores and 8 GB we reserve, or more if more is used. Each busy vCPU counts as a core.
+  modal: { hour: 0, cpuHour: 0.00003942 * 3600, gbHour: 0.00000667 * 3600, stopped: "not listed", source: "https://modal.com/pricing" },
   vercel: { hour: GB * 0.0212, cpuHour: 0.128, monthly: 20, stopped: 0.08, source: "https://vercel.com/docs/sandbox/pricing" },
-  // Memory is billed by use, which we don't measure, so all 8 GB is counted.
-  sprites: { hour: GB * 0.021875, cpuHour: 0.0385, stopped: 0.000027 * MONTH, source: "https://fly.io/sprites/" },
+  sprites: { hour: 0, cpuHour: 0.0385, gbHour: 0.021875, stopped: 0.000027 * MONTH, source: "https://fly.io/sprites/" },
   blaxel: { hour: GB * 0.0000115 * 3600, stopped: 0.2, source: "https://blaxel.ai/pricing" },
   freestyle: { hour: CPUS * 0.04032 + GB * 0.0129, monthly: 50, stopped: 0.000086 * MONTH, source: "https://www.freestyle.sh/docs/vms/pricing-and-limits" },
   namespace: { hour: 0.004 * 60, minutes: true, stopped: "not listed", source: "https://namespace.so/pricing" },
 };
 
-export const fullHour = (p: Price) => Number((p.hour + CPUS * (p.cpuHour ?? 0)).toFixed(6));
-/** `busy` is the share of the vCPUs in use, 0 to 1. */
-export function cost(p: Price, seconds: number[], busy: number | undefined): number | undefined {
-  if (p.cpuHour && busy === undefined) return undefined;
+/** What it bills for on average while it works. */
+export interface Load {
+  cpus: number;
+  gb: number;
+}
+export const perHour = (p: Price, { cpus, gb }: Load) => Number((p.hour + cpus * (p.cpuHour ?? 0) + gb * (p.gbHour ?? 0)).toFixed(6));
+export function cost(p: Price, seconds: number[], load: Load): number {
   const billed = p.minutes ? seconds.map((s) => 60 * Math.max(1, Math.floor(s / 60) + (s % 60 > 15 ? 1 : 0))) : seconds;
-  return (billed.reduce((a, s) => a + s, 0) / 3600) * (p.hour + CPUS * (p.cpuHour ?? 0) * (busy ?? 0));
+  return (billed.reduce((a, s) => a + s, 0) / 3600) * perHour(p, load);
 }

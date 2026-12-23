@@ -77,11 +77,20 @@ export type StepStatus = "ok" | "failed" | "skipped" | "unavailable";
 export interface Step {
   name: string;
   status: StepStatus;
+  /** By the sandbox's clock. */
+  started_at?: string;
   /** null if it didn't run. */
   seconds: number | null;
   /** null where /proc/stat isn't about this sandbox. */
   cpu_pct: { user: number; system: number; iowait: number; steal: number; idle: number } | null;
+  /** What the provider billed for this step. Only from providers that charge by use. */
+  billed?: Usage;
   reason?: string;
+}
+
+export interface Usage {
+  cpu_s: number;
+  memory_gb_s: number;
 }
 
 export interface Tasks {
