@@ -1,0 +1,8 @@
+{
+  "name": "sandboxbench-proxy",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "sandboxben.ch/grain/*", "zone_name": "sandboxben.ch" }]
+}

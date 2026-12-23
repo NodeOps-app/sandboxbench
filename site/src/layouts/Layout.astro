@@ -22,5 +22,8 @@ const description = "Compare AI agent sandboxes on real builds, startup time, CP
   <body>
     {synthetic && <p class="synthetic">Made-up test data</p>}
     <slot />
+    <script>
+      if (location.hostname === "sandboxben.ch") addEventListener("load", () => setTimeout(() => import("../lib/visits.ts"), 1000));
+    </script>
   </body>
 </html>

@@ -1,0 +1,3 @@
+allowBuilds:
+  # Only prints a message.
+  core-js: false
