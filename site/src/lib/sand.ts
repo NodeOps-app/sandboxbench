@@ -133,10 +133,13 @@ export class Pile {
       const mid = this.w / 2 + Math.sin(this.sway) * (this.w / 2 - this.nozzle);
       // Spread over the frame, or the stream comes out in lumps.
       let room = Math.ceil(this.queue / Math.max(1, left));
-      for (let i = 0; i < this.nozzle && room > 0; i++) {
-        const thin = this.nozzle === 1;
-        if (Math.random() < (thin && this.queue < 3 ? 0.6 : 0.12)) continue;
-        const x = Math.max(0, Math.min(this.w - 1, Math.round(mid - this.nozzle / 2 + i + (thin ? Math.random() * 2.4 - 1.2 : 0))));
+      const thin = this.nozzle === 1;
+      // Thickest in the middle, so both edges come out equally loose.
+      const reach = thin ? 1.2 : this.nozzle * 0.6;
+      for (let i = 0; i < (thin ? 1 : this.nozzle * 2) && room > 0; i++) {
+        if (thin && Math.random() < (this.queue < 3 ? 0.6 : 0.12)) continue;
+        const off = thin ? Math.random() * 2 - 1 : Math.random() + Math.random() - 1;
+        const x = Math.max(0, Math.min(this.w - 1, Math.round(mid - 0.5 + off * reach)));
         if (this.g[x]) continue;
         this.g[x] = this.grain(this.poured++);
         this.queue--;
