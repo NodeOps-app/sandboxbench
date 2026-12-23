@@ -1,0 +1,177 @@
+{
+  "provider": "daytona",
+  "suite": "hardware",
+  "started_at": "2026-12-23T03:53:39Z",
+  "size": "daytona-large, container class (4 vCPU / 8 GiB)",
+  "region": "eu",
+  "api": { "create_ms": 1424.4, "ready_ms": 2191.3, "delete_ms": 180.9, "round_trip_ms": { "n": 10, "min": 147.9, "p50": 150.1, "p95": 153.4, "max": 154.5 } },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 174,
+    "machine": {
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "6.17.0-35-generic",
+      "arch": "amd64",
+      "virtualization": "container",
+      "cpu": {
+        "name": "AMD EPYC 9354P 32-Core Processor (Genoa, Zen 4)",
+        "brand": "AMD EPYC 9354P 32-Core Processor",
+        "brand_generic": false,
+        "vendor": "AuthenticAMD",
+        "family": 25,
+        "model": 17,
+        "stepping": 1,
+        "microcode": "0xa101148",
+        "uarch": "Zen 4",
+        "codename": "Genoa",
+        "line": "AMD EPYC 9004",
+        "l2_kb": 1024,
+        "l3_kb": 32768,
+        "features": ["avx2", "avx512f", "avx512_bf16", "sha_ni", "vaes", "vpclmulqdq"],
+        "measured_ghz": 3.78,
+        "reported_mhz": 3796.616
+      },
+      "cpus_visible": 64,
+      "cpus_usable": 64,
+      "cpu_quota": 4,
+      "memory_bytes": 810904317952,
+      "memory_limit_bytes": 8589934592,
+      "swap_bytes": 0,
+      "disk_type": "overlay",
+      "disk_gb": 10.74,
+      "disk_free_gb": 10.73,
+      "cgroup_version": 2,
+      "clocksource": "tsc",
+      "uptime_s": 4.59,
+      "root": false,
+      "sudo": true,
+      "docker": false,
+      "kvm": false,
+      "systemd": false
+    },
+    "one_core": {
+      "rounds": 40,
+      "round_ms": 122.83,
+      "round_ms_min": 113.03,
+      "round_ms_max": 131.56,
+      "parts_ms": { "compress": 47.47, "parse": 21.69, "search": 34.17, "sort": 19.26 },
+      "checksum": 2597509
+    },
+    "cpu": {
+      "threads": 4,
+      "seconds": 120,
+      "units_per_s_one_thread": 112398,
+      "units_per_s_all_threads": 447444,
+      "scaling": 0.995,
+      "steadiness": 0.996,
+      "trend": 1,
+      "lost_pct": 0.812,
+      "lost_in_sandbox_pct": 0.652,
+      "lost_to_host_pct": 0.16,
+      "stalls": {
+        "lost_pct": 0.648,
+        "worst_ms": 8.4,
+        "count": { "0.2-1ms": 1087, "1-5ms": 1324, "100ms+": 0, "20-100ms": 0, "5-20ms": 32 },
+        "per_second_pct": [0.27, 1.92, 0.51, 0.56, 0.68, 0.47, 0.54, 0.78, 0.61, 0.39, 0.44, 0.47, 0.35, 0.57, 0.43, 0.48, 0.5, 0.38, 0.96, 0.32, 0.52, 1.51, 0.61, 0.8, 0.49, 0.65, 0.87, 0.45, 0.59, 0.5, 0.48, 0.41, 0.49, 0.58, 0.58, 0.73, 0.49, 0.94, 0.99, 0.35, 0.7, 0.8, 0.53, 0.56, 0.57, 0.69, 0.53, 0.79, 0.66, 0.42, 0.56, 0.57, 0.43, 0.52, 0.9, 0.73, 0.5, 0.79, 0.53, 0.59, 0.5, 0.58, 0.81, 0.59, 0.92, 1.02, 0.69, 0.66, 0.68, 0.82, 0.74, 0.87, 0.65, 0.47, 0.83, 0.58, 0.57, 1, 0.4, 0.92, 0.55, 0.61, 0.7, 0.91, 0.76, 0.66, 0.49, 0.47, 0.75, 0.37, 0.91, 0.6, 0.48, 0.67, 0.9, 0.77, 0.36, 0.79, 0.67, 0.41, 0.67, 0.73, 0.52, 0.71, 0.56, 0.64, 1.06, 0.94, 0.55, 0.59, 0.39, 0.81, 0.76, 0.54, 1.12, 0.73, 0.5, 0.34, 0.78, 0.65]
+      },
+      "steal_pct": null,
+      "throttled_pct": 74.58
+    },
+    "spawn_ms": { "n": 200, "min": 0.57, "p50": 0.63, "p95": 0.906, "p99": 1.033, "max": 1.59, "mean": 0.676 },
+    "memory": {
+      "copy_gb_s_one_thread": 54.22,
+      "copy_gb_s_all_threads": 199.27,
+      "fill": { "limit_bytes": 8589934592, "target_pct": 85, "reached_bytes": 7301444403, "outcome": "ok", "seconds": 3.45, "first_gb_s": 2.47, "slowest_gb_s": 2.33 }
+    },
+    "disk": {
+      "type": "overlay",
+      "direct": true,
+      "file_mb": 1024,
+      "write_mb_s": 2920.4,
+      "read_mb_s": 1579.9,
+      "random_read": { "iops": 13483, "us": { "n": 65536, "min": 66.57, "p50": 69.02, "p95": 83.81, "p99": 108.69, "max": 1569.799, "mean": 74.053 } },
+      "random_write": { "iops": 44972, "us": { "n": 65536, "min": 18.82, "p50": 21.21, "p95": 29.51, "p99": 41.827, "max": 3710.13, "mean": 22.593 } },
+      "random_read_qd16_iops": 209854,
+      "random_write_qd16_iops": 39560,
+      "fsync_us": { "n": 20000, "min": 85.88, "p50": 101.38, "p95": 130.492, "p99": 206.132, "max": 16412.886, "mean": 106.992 },
+      "small_files": { "files": 20000, "create_ms": 1191.5, "sync_ms": 531.3, "stat_ms": 172.5, "delete_ms": 789.8 }
+    },
+    "network": {
+      "ipv6": false,
+      "resolver": "172.20.0.1",
+      "dns_ms": {
+        "github.com": { "n": 5, "min": 0.242, "p50": 0.267, "p95": 0.29, "p99": 0.292, "max": 0.292, "mean": 0.268 },
+        "pypi.org": { "n": 5, "min": 0.328, "p50": 0.489, "p95": 1.029, "p99": 1.135, "max": 1.161, "mean": 0.589 },
+        "registry-1.docker.io": { "n": 5, "min": 0.711, "p50": 0.73, "p95": 1.817, "p99": 2.03, "max": 2.083, "mean": 1 },
+        "registry.npmjs.org": { "n": 5, "min": 0.677, "p50": 0.709, "p95": 3.742, "p99": 4.332, "max": 4.48, "mean": 1.469 }
+      },
+      "registries": [
+        {
+          "name": "npm",
+          "url": "https://registry.npmjs.org/react/latest",
+          "dns_ms": { "n": 5, "min": 0.963, "p50": 1.833, "p95": 1.915, "p99": 1.918, "max": 1.919, "mean": 1.53 },
+          "connect_ms": { "n": 5, "min": 0.18, "p50": 0.322, "p95": 0.329, "p99": 0.329, "max": 0.329, "mean": 0.27 },
+          "tls_ms": { "n": 5, "min": 8.967, "p50": 9.716, "p95": 20.476, "p99": 22.543, "max": 23.06, "mean": 12.246 },
+          "first_byte_ms": { "n": 5, "min": 20.312, "p50": 21.84, "p95": 34.786, "p99": 36.769, "max": 37.265, "mean": 25.174 },
+          "errors": 0
+        },
+        {
+          "name": "pypi",
+          "url": "https://pypi.org/simple/requests/",
+          "dns_ms": { "n": 5, "min": 0.874, "p50": 0.984, "p95": 1.088, "p99": 1.107, "max": 1.112, "mean": 0.988 },
+          "connect_ms": { "n": 5, "min": 0.298, "p50": 0.324, "p95": 0.357, "p99": 0.359, "max": 0.36, "mean": 0.328 },
+          "tls_ms": { "n": 5, "min": 6.618, "p50": 7.242, "p95": 8.196, "p99": 8.25, "max": 8.264, "mean": 7.455 },
+          "first_byte_ms": { "n": 5, "min": 9.585, "p50": 11.105, "p95": 11.483, "p99": 11.541, "max": 11.556, "mean": 10.786 },
+          "errors": 0
+        },
+        {
+          "name": "github",
+          "url": "https://github.com/robots.txt",
+          "dns_ms": { "n": 5, "min": 0.529, "p50": 0.548, "p95": 0.644, "p99": 0.655, "max": 0.658, "mean": 0.571 },
+          "connect_ms": { "n": 5, "min": 0.227, "p50": 0.321, "p95": 0.382, "p99": 0.384, "max": 0.384, "mean": 0.311 },
+          "tls_ms": { "n": 5, "min": 5.932, "p50": 7.939, "p95": 8.986, "p99": 9.012, "max": 9.019, "mean": 7.857 },
+          "first_byte_ms": { "n": 5, "min": 9.74, "p50": 12.193, "p95": 13.046, "p99": 13.089, "max": 13.1, "mean": 11.762 },
+          "errors": 0
+        },
+        {
+          "name": "dockerhub",
+          "url": "https://registry-1.docker.io/v2/",
+          "dns_ms": { "n": 5, "min": 1.19, "p50": 1.484, "p95": 1.654, "p99": 1.672, "max": 1.677, "mean": 1.465 },
+          "connect_ms": { "n": 5, "min": 0.199, "p50": 0.334, "p95": 0.367, "p99": 0.369, "max": 0.369, "mean": 0.315 },
+          "tls_ms": { "n": 5, "min": 181.509, "p50": 186.887, "p95": 187.785, "p99": 187.896, "max": 187.924, "mean": 186.065 },
+          "first_byte_ms": { "n": 5, "min": 274.34, "p50": 285.517, "p95": 286.443, "p99": 286.523, "max": 286.543, "mean": 283.56 },
+          "errors": 0
+        }
+      ],
+      "download": [
+        {
+          "name": "cloudflare",
+          "url": "https://speed.cloudflare.com/__down?bytes=75000000",
+          "bytes": 0,
+          "seconds": 0,
+          "mbps": 0,
+          "error": "Get \"https://speed.cloudflare.com/__down?bytes=75000000\": read tcp 172.20.0.37:52988->172.66.0.218:443: read: connection reset by peer"
+        },
+        {
+          "name": "github-release",
+          "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep-14.1.1-x86_64-unknown-linux-musl.tar.gz",
+          "bytes": 2566310,
+          "seconds": 0.01,
+          "mbps": 1525.8
+        },
+        { "name": "go-toolchain", "url": "https://dl.google.com/go/go1.24.5.linux-amd64.tar.gz", "bytes": 78563580, "seconds": 0.33, "mbps": 1917.5 }
+      ],
+      "upload": [
+        {
+          "name": "cloudflare",
+          "url": "https://speed.cloudflare.com/__up",
+          "bytes": 26214400,
+          "seconds": 0,
+          "mbps": 0,
+          "error": "Post \"https://speed.cloudflare.com/__up\": read tcp 172.20.0.37:52768->162.159.140.220:443: read: connection reset by peer"
+        }
+      ],
+      "errors": ["trace: Get \"https://www.cloudflare.com/cdn-cgi/trace\": read tcp 172.20.0.37:46092->104.16.124.96:443: read: connection reset by peer"]
+    }
+  }
+}

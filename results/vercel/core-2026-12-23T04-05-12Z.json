@@ -1,0 +1,62 @@
+{
+  "provider": "vercel",
+  "suite": "core",
+  "started_at": "2026-12-23T04:05:12Z",
+  "size": "4 vCPU / 8 GB",
+  "region": null,
+  "api": { "create_ms": 434, "ready_ms": 592.6, "delete_ms": 1386.5 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 16.9,
+    "machine": {
+      "os": "Ubuntu 26.04.1 LTS",
+      "kernel": "6.18.67",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "Intel(R) Xeon(R) Processor @ 2.50GHz (Skylake-SP, Skylake)",
+        "brand": "Intel(R) Xeon(R) Processor @ 2.50GHz",
+        "brand_generic": false,
+        "vendor": "GenuineIntel",
+        "family": 6,
+        "model": 85,
+        "stepping": 4,
+        "microcode": "0x1",
+        "uarch": "Skylake",
+        "codename": "Skylake-SP",
+        "line": "Intel Xeon Scalable, 1st gen",
+        "hypervisor": "KVMKVMKVM",
+        "l2_kb": 1024,
+        "l3_kb": 33792,
+        "features": ["avx2", "avx512f"],
+        "measured_ghz": 3.04,
+        "reported_mhz": 2499.998
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 0,
+      "memory_bytes": 8811704320,
+      "memory_limit_bytes": 8589934592,
+      "swap_bytes": 0,
+      "disk_type": "xfs",
+      "disk_gb": 68.65,
+      "disk_free_gb": 64.89,
+      "cgroup_version": 2,
+      "clocksource": "tsc",
+      "uptime_s": 39.37,
+      "root": false,
+      "sudo": true,
+      "docker": false,
+      "kvm": false,
+      "systemd": false
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 197.93,
+      "round_ms_min": 176.27,
+      "round_ms_max": 273.82,
+      "parts_ms": { "compress": 64.81, "parse": 40.62, "search": 53.29, "sort": 35.99 },
+      "checksum": 2597509
+    }
+  }
+}

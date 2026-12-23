@@ -1,0 +1,59 @@
+{
+  "provider": "modal",
+  "suite": "core",
+  "started_at": "2026-12-23T04:13:12Z",
+  "size": "2 cores (4 vCPU) / 8 GiB",
+  "region": null,
+  "api": { "create_ms": 105.2, "ready_ms": 1140.6, "delete_ms": 69.6 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 12.9,
+    "machine": {
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "4.19.0-gvisor",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "AMD EPYC 9B14 (Genoa, Zen 4)",
+        "brand": "AMD EPYC 9B14",
+        "brand_generic": false,
+        "vendor": "AuthenticAMD",
+        "family": 25,
+        "model": 17,
+        "stepping": 0,
+        "uarch": "Zen 4",
+        "codename": "Genoa",
+        "line": "AMD EPYC 9004",
+        "hypervisor": "KVMKVMKVM",
+        "features": ["avx2", "avx512f", "avx512_bf16", "sha_ni", "vaes", "vpclmulqdq"],
+        "measured_ghz": 3.54,
+        "reported_mhz": 2599.998
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 4,
+      "memory_bytes": 8589934592,
+      "memory_limit_bytes": 8589934592,
+      "swap_bytes": 0,
+      "disk_type": "overlay",
+      "disk_gb": 549.76,
+      "disk_free_gb": 549.75,
+      "cgroup_version": 1,
+      "clocksource": "",
+      "uptime_s": 1.48,
+      "root": true,
+      "sudo": false,
+      "docker": false,
+      "kvm": false,
+      "systemd": false
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 152.53,
+      "round_ms_min": 133.11,
+      "round_ms_max": 178.38,
+      "parts_ms": { "compress": 58.64, "parse": 28.86, "search": 39.89, "sort": 25.95 },
+      "checksum": 2597509
+    }
+  }
+}

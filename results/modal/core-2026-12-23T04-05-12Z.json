@@ -1,0 +1,59 @@
+{
+  "provider": "modal",
+  "suite": "core",
+  "started_at": "2026-12-23T04:05:12Z",
+  "size": "2 cores (4 vCPU) / 8 GiB",
+  "region": null,
+  "api": { "create_ms": 152.2, "ready_ms": 535.4, "delete_ms": 126.7 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 12.8,
+    "machine": {
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "4.19.0-gvisor",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "Intel(R) Xeon(R) Platinum 8481CCPU @ 2.70GHz (Sapphire Rapids, Golden Cove)",
+        "brand": "Intel(R) Xeon(R) Platinum 8481CCPU @ 2.70GHz",
+        "brand_generic": false,
+        "vendor": "GenuineIntel",
+        "family": 6,
+        "model": 143,
+        "stepping": 0,
+        "uarch": "Golden Cove",
+        "codename": "Sapphire Rapids",
+        "line": "Intel Xeon Scalable, 4th gen",
+        "hypervisor": "KVMKVMKVM",
+        "features": ["avx2", "avx512f", "avx512_bf16", "avx_vnni", "sha_ni", "vaes", "vpclmulqdq"],
+        "measured_ghz": 2.97,
+        "reported_mhz": 2699.998
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 4,
+      "memory_bytes": 8589934592,
+      "memory_limit_bytes": 8589934592,
+      "swap_bytes": 0,
+      "disk_type": "overlay",
+      "disk_gb": 549.76,
+      "disk_free_gb": 549.75,
+      "cgroup_version": 1,
+      "clocksource": "",
+      "uptime_s": 1.24,
+      "root": true,
+      "sudo": false,
+      "docker": false,
+      "kvm": false,
+      "systemd": false
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 149.28,
+      "round_ms_min": 142.35,
+      "round_ms_max": 164.94,
+      "parts_ms": { "compress": 58.75, "parse": 30.75, "search": 36.23, "sort": 25.78 },
+      "checksum": 2597509
+    }
+  }
+}

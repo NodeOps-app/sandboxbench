@@ -1,0 +1,62 @@
+{
+  "provider": "daytona",
+  "suite": "core",
+  "started_at": "2026-12-23T03:56:46Z",
+  "size": "daytona-large, container class (4 vCPU / 8 GiB)",
+  "region": "eu",
+  "api": { "create_ms": 727.7, "ready_ms": 1174.1, "delete_ms": 161.4 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 9.4,
+    "machine": {
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "6.17.0-1010-oracle",
+      "arch": "amd64",
+      "virtualization": "container",
+      "cpu": {
+        "name": "AMD EPYC 9J45 128-Core Processor (Turin, Zen 5)",
+        "brand": "AMD EPYC 9J45 128-Core Processor",
+        "brand_generic": false,
+        "vendor": "AuthenticAMD",
+        "family": 26,
+        "model": 2,
+        "stepping": 1,
+        "microcode": "0xb00215a",
+        "uarch": "Zen 5",
+        "codename": "Turin",
+        "line": "AMD EPYC 9005",
+        "hypervisor": "KVMKVMKVM",
+        "l2_kb": 512,
+        "l3_kb": 16384,
+        "features": ["avx2", "avx512f", "avx512_bf16", "avx512_vp2intersect", "avx_vnni", "sha_ni", "vaes", "vpclmulqdq"],
+        "measured_ghz": 4.07,
+        "reported_mhz": 2695.946
+      },
+      "cpus_visible": 48,
+      "cpus_usable": 48,
+      "cpu_quota": 4,
+      "memory_bytes": 202591854592,
+      "memory_limit_bytes": 8589934592,
+      "swap_bytes": 0,
+      "disk_type": "overlay",
+      "disk_gb": 10.74,
+      "disk_free_gb": 10.73,
+      "cgroup_version": 2,
+      "clocksource": "kvm-clock",
+      "uptime_s": 2.79,
+      "root": false,
+      "sudo": true,
+      "docker": false,
+      "kvm": false,
+      "systemd": false
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 106.7,
+      "round_ms_min": 95.46,
+      "round_ms_max": 137.98,
+      "parts_ms": { "compress": 41.43, "parse": 19.25, "search": 26.93, "sort": 18.61 },
+      "checksum": 2597509
+    }
+  }
+}

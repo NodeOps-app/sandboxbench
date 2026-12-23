@@ -1,0 +1,63 @@
+{
+  "provider": "boat",
+  "suite": "core",
+  "started_at": "2026-12-23T04:05:35Z",
+  "size": "default (4 vCPU / 8 GB)",
+  "region": null,
+  "api": { "create_ms": 569, "ready_ms": 869.4, "delete_ms": 235.5 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 8.9,
+    "machine": {
+      "os": "Ubuntu 24.04.4 LTS",
+      "kernel": "7.0.0-44-generic",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "AMD Ryzen 7000 / EPYC 4004 (Raphael, Zen 4)",
+        "brand": "AMD EPYC",
+        "brand_generic": true,
+        "vendor": "AuthenticAMD",
+        "family": 25,
+        "model": 97,
+        "stepping": 2,
+        "microcode": "0x1000065",
+        "uarch": "Zen 4",
+        "codename": "Raphael",
+        "line": "AMD Ryzen 7000 / EPYC 4004",
+        "hypervisor": "KVMKVMKVM",
+        "l2_kb": 1024,
+        "l3_kb": 32768,
+        "features": ["avx2", "avx512f", "avx512_bf16", "sha_ni", "vaes", "vpclmulqdq"],
+        "measured_ghz": 5.04,
+        "reported_mhz": 4192.14
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 0,
+      "memory_bytes": 8322494464,
+      "memory_limit_bytes": 7784628224,
+      "swap_bytes": 2147479552,
+      "disk_type": "ext4",
+      "disk_gb": 84.2,
+      "disk_free_gb": 56.89,
+      "cgroup_version": 2,
+      "clocksource": "tsc",
+      "uptime_s": 53.2,
+      "root": false,
+      "sudo": true,
+      "docker": true,
+      "docker_version": "29.7.0",
+      "kvm": true,
+      "systemd": true
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 100.27,
+      "round_ms_min": 86.52,
+      "round_ms_max": 113.24,
+      "parts_ms": { "compress": 36.82, "parse": 17.16, "search": 30.71, "sort": 14.81 },
+      "checksum": 2597509
+    }
+  }
+}

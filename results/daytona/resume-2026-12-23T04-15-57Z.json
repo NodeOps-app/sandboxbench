@@ -1,0 +1,26 @@
+{
+  "provider": "daytona",
+  "suite": "resume",
+  "started_at": "2026-12-23T04:15:57Z",
+  "size": "daytona-large, container class (4 vCPU / 8 GiB)",
+  "region": "eu",
+  "api": { "create_ms": 1046.1, "ready_ms": 1497.9, "delete_ms": 107.3 },
+  "result": {
+    "how": "stop",
+    "away_minutes": 2,
+    "setup": [
+      { "name": "setup_base", "status": "ok", "started_at": "2026-12-23T04:16:02.756Z", "seconds": 0.01, "cpu_pct": null },
+      { "name": "setup_node", "status": "ok", "started_at": "2026-12-23T04:16:02.772Z", "seconds": 1.99, "cpu_pct": null },
+      { "name": "web_install", "status": "ok", "started_at": "2026-12-23T04:16:04.775Z", "seconds": 5.19, "cpu_pct": null },
+      { "name": "setup_postgres", "status": "ok", "started_at": "2026-12-23T04:16:09.975Z", "seconds": 0.84, "cpu_pct": null },
+      { "name": "postgres_start", "status": "ok", "started_at": "2026-12-23T04:16:10.819Z", "seconds": 1.23, "cpu_pct": null },
+      { "name": "postgres_load", "status": "ok", "started_at": "2026-12-23T04:16:12.058Z", "seconds": 5.29, "cpu_pct": null },
+      { "name": "app_start", "status": "ok", "started_at": "2026-12-23T04:16:17.354Z", "seconds": 2.56, "cpu_pct": null }
+    ],
+    "cycles": [
+      { "away_ms": 2016.8, "sandbox_ms": 2095.9, "back_ms": 4083, "restarted": ["database", "app"] },
+      { "away_ms": 2076.5, "sandbox_ms": 2011.2, "back_ms": 3286.8, "restarted": ["database", "app"] },
+      { "away_ms": 2021.3, "sandbox_ms": 2089.8, "back_ms": 3333, "restarted": ["database", "app"] }
+    ]
+  }
+}

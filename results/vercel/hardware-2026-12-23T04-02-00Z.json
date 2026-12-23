@@ -1,0 +1,163 @@
+{
+  "provider": "vercel",
+  "suite": "hardware",
+  "started_at": "2026-12-23T04:02:00Z",
+  "size": "4 vCPU / 8 GB",
+  "region": null,
+  "api": { "create_ms": 372.2, "ready_ms": 537.9, "delete_ms": 1267.6, "round_trip_ms": { "n": 10, "min": 117.1, "p50": 165.9, "p95": 215.4, "max": 218.7 } },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 182,
+    "machine": {
+      "os": "Ubuntu 26.04.1 LTS",
+      "kernel": "6.18.67",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "Intel(R) Xeon(R) Processor @ 2.50GHz (Skylake-SP, Skylake)",
+        "brand": "Intel(R) Xeon(R) Processor @ 2.50GHz",
+        "brand_generic": false,
+        "vendor": "GenuineIntel",
+        "family": 6,
+        "model": 85,
+        "stepping": 4,
+        "microcode": "0x1",
+        "uarch": "Skylake",
+        "codename": "Skylake-SP",
+        "line": "Intel Xeon Scalable, 1st gen",
+        "hypervisor": "KVMKVMKVM",
+        "l2_kb": 1024,
+        "l3_kb": 33792,
+        "features": ["avx2", "avx512f"],
+        "measured_ghz": 3.14,
+        "reported_mhz": 2499.998
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 0,
+      "memory_bytes": 8811704320,
+      "memory_limit_bytes": 8589934592,
+      "swap_bytes": 0,
+      "disk_type": "xfs",
+      "disk_gb": 68.65,
+      "disk_free_gb": 64.89,
+      "cgroup_version": 2,
+      "clocksource": "tsc",
+      "uptime_s": 36.47,
+      "root": false,
+      "sudo": true,
+      "docker": false,
+      "kvm": false,
+      "systemd": false
+    },
+    "one_core": {
+      "rounds": 40,
+      "round_ms": 190.7,
+      "round_ms_min": 177.1,
+      "round_ms_max": 225.08,
+      "parts_ms": { "compress": 64.54, "parse": 40.33, "search": 54.02, "sort": 33.34 },
+      "checksum": 2597509
+    },
+    "cpu": {
+      "threads": 4,
+      "seconds": 120,
+      "units_per_s_one_thread": 21420,
+      "units_per_s_all_threads": 84816,
+      "scaling": 0.99,
+      "steadiness": 0.63,
+      "trend": 0.993,
+      "lost_pct": 6.89,
+      "lost_in_sandbox_pct": 0.235,
+      "lost_to_host_pct": 6.655,
+      "stalls": {
+        "lost_pct": 0.476,
+        "worst_ms": 28,
+        "count": { "0.2-1ms": 1448, "1-5ms": 322, "100ms+": 0, "20-100ms": 3, "5-20ms": 109 },
+        "per_second_pct": [0.71, 0.89, 0.71, 0.11, 0.23, 0.45, 0.18, 0.21, 0.14, 0.03, 0.03, 0.02, 0.54, 0.07, 0.13, 0.1, 0.14, 0.14, 0.38, 0.4, 0.03, 0.36, 0.5, 0.02, 0.33, 2.22, 0.75, 0.23, 1.29, 1.15, 0.12, 0.58, 0.16, 0.63, 0.07, 0.23, 0.89, 0.36, 0.05, 0.05, 0.05, 0.01, 0.01, 0.49, 0.38, 0.09, 0, 0.05, 0.19, 0.01, 0.1, 0.12, 0.06, 0.32, 0.23, 0.1, 0.06, 0.03, 0.06, 0.06, 0.15, 0.01, 0.02, 0.03, 2.28, 0.34, 0.02, 0.1, 0.01, 0.14, 0.03, 0.02, 0.66, 0.03, 0.47, 0.56, 1.18, 0.23, 0.58, 0.13, 0.17, 0.51, 3.64, 0.8, 0.12, 0.94, 0.33, 0.62, 1.39, 0.02, 0.15, 0.57, 2.07, 0.23, 0.27, 4.58, 0.39, 0.17, 4.05, 0.35, 0.26, 0.14, 1.52, 0.12, 0.18, 0.41, 0.14, 0.06, 0.52, 1.67, 0.77, 0.13, 0.09, 0.06, 0.18, 0.15, 2.98, 0.42, 0.35, 0.5]
+      },
+      "steal_pct": 0.606,
+      "throttled_pct": null
+    },
+    "spawn_ms": { "n": 200, "min": 0.681, "p50": 0.727, "p95": 0.969, "p99": 1.362, "max": 2.94, "mean": 0.782 },
+    "memory": {
+      "copy_gb_s_one_thread": 6.8,
+      "copy_gb_s_all_threads": 21.83,
+      "fill": { "limit_bytes": 8589934592, "target_pct": 85, "reached_bytes": 7301444403, "outcome": "ok", "seconds": 5.21, "first_gb_s": 1.5, "slowest_gb_s": 1.41 }
+    },
+    "disk": {
+      "type": "xfs",
+      "direct": true,
+      "file_mb": 1024,
+      "write_mb_s": 759.2,
+      "read_mb_s": 1317.8,
+      "random_read": { "iops": 13795, "us": { "n": 65536, "min": 46.264, "p50": 64.935, "p95": 87.698, "p99": 146.961, "max": 10806.103, "mean": 71.913 } },
+      "random_write": { "iops": 13583, "us": { "n": 65536, "min": 46.101, "p50": 64.55, "p95": 89.744, "p99": 153.904, "max": 19733.463, "mean": 71.52 } },
+      "random_read_qd16_iops": 68273,
+      "random_write_qd16_iops": 70783,
+      "fsync_us": { "n": 20000, "min": 161.141, "p50": 204.419, "p95": 337.622, "p99": 519.93, "max": 11984.274, "mean": 242.117 },
+      "small_files": { "files": 20000, "create_ms": 608.4, "sync_ms": 742.7, "stat_ms": 54.4, "delete_ms": 714.1 }
+    },
+    "network": {
+      "location": "IAD",
+      "country": "US",
+      "ipv6": false,
+      "resolver": "169.254.0.1",
+      "dns_ms": {
+        "github.com": { "n": 5, "min": 0.197, "p50": 0.255, "p95": 1.497, "p99": 1.719, "max": 1.775, "mean": 0.568 },
+        "pypi.org": { "n": 5, "min": 0.381, "p50": 0.406, "p95": 1.642, "p99": 1.832, "max": 1.88, "mean": 0.748 },
+        "registry-1.docker.io": { "n": 5, "min": 0.472, "p50": 0.599, "p95": 1.373, "p99": 1.527, "max": 1.566, "mean": 0.754 },
+        "registry.npmjs.org": { "n": 5, "min": 0.593, "p50": 0.686, "p95": 1.115, "p99": 1.158, "max": 1.169, "mean": 0.793 }
+      },
+      "registries": [
+        {
+          "name": "npm",
+          "url": "https://registry.npmjs.org/react/latest",
+          "dns_ms": { "n": 5, "min": 0.645, "p50": 0.962, "p95": 1.057, "p99": 1.063, "max": 1.065, "mean": 0.901 },
+          "connect_ms": { "n": 5, "min": 1.017, "p50": 1.512, "p95": 1.856, "p99": 1.866, "max": 1.868, "mean": 1.507 },
+          "tls_ms": { "n": 5, "min": 6.215, "p50": 6.472, "p95": 7.235, "p99": 7.337, "max": 7.362, "mean": 6.633 },
+          "first_byte_ms": { "n": 5, "min": 22.995, "p50": 24.459, "p95": 29.393, "p99": 29.965, "max": 30.108, "mean": 25.531 },
+          "errors": 0
+        },
+        {
+          "name": "pypi",
+          "url": "https://pypi.org/simple/requests/",
+          "dns_ms": { "n": 5, "min": 0.606, "p50": 0.629, "p95": 0.86, "p99": 0.88, "max": 0.885, "mean": 0.699 },
+          "connect_ms": { "n": 5, "min": 1.427, "p50": 1.767, "p95": 1.831, "p99": 1.835, "max": 1.836, "mean": 1.692 },
+          "tls_ms": { "n": 5, "min": 5.967, "p50": 6.202, "p95": 7.975, "p99": 8.21, "max": 8.269, "mean": 6.684 },
+          "first_byte_ms": { "n": 5, "min": 10.915, "p50": 12.721, "p95": 14.379, "p99": 14.641, "max": 14.706, "mean": 12.813 },
+          "errors": 0
+        },
+        {
+          "name": "github",
+          "url": "https://github.com/robots.txt",
+          "dns_ms": { "n": 5, "min": 0.346, "p50": 0.351, "p95": 0.404, "p99": 0.41, "max": 0.411, "mean": 0.366 },
+          "connect_ms": { "n": 5, "min": 1.271, "p50": 1.39, "p95": 2.166, "p99": 2.294, "max": 2.326, "mean": 1.558 },
+          "tls_ms": { "n": 5, "min": 5.234, "p50": 5.61, "p95": 6.466, "p99": 6.58, "max": 6.608, "mean": 5.74 },
+          "first_byte_ms": { "n": 5, "min": 10.231, "p50": 11.54, "p95": 13.137, "p99": 13.243, "max": 13.27, "mean": 11.687 },
+          "errors": 0
+        },
+        {
+          "name": "dockerhub",
+          "url": "https://registry-1.docker.io/v2/",
+          "dns_ms": { "n": 5, "min": 0.648, "p50": 0.72, "p95": 0.737, "p99": 0.739, "max": 0.74, "mean": 0.702 },
+          "connect_ms": { "n": 5, "min": 0.5, "p50": 0.577, "p95": 0.973, "p99": 1.044, "max": 1.062, "mean": 0.656 },
+          "tls_ms": { "n": 5, "min": 1.93, "p50": 1.989, "p95": 2.406, "p99": 2.44, "max": 2.449, "mean": 2.115 },
+          "first_byte_ms": { "n": 5, "min": 7.06, "p50": 7.964, "p95": 8.904, "p99": 9.028, "max": 9.059, "mean": 7.946 },
+          "errors": 0
+        }
+      ],
+      "download": [
+        { "name": "cloudflare", "url": "https://speed.cloudflare.com/__down?bytes=75000000", "bytes": 75000000, "seconds": 0.34, "mbps": 1770.4 },
+        {
+          "name": "github-release",
+          "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep-14.1.1-x86_64-unknown-linux-musl.tar.gz",
+          "bytes": 2566310,
+          "seconds": 0.01,
+          "mbps": 2385
+        },
+        { "name": "go-toolchain", "url": "https://dl.google.com/go/go1.24.5.linux-amd64.tar.gz", "bytes": 78563580, "seconds": 0.3, "mbps": 2081.5 }
+      ],
+      "upload": [{ "name": "cloudflare", "url": "https://speed.cloudflare.com/__up", "bytes": 26214400, "seconds": 0.33, "mbps": 631.7 }]
+    }
+  }
+}
