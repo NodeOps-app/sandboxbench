@@ -32,7 +32,7 @@ export const createos: Adapter = {
   size: `${shape} (4 vCPU / 8 GiB)`,
 
   async create(label) {
-    const { id } = await post(API, { shape, rootfs: "devbox:1", name: uniqueName(label), timeout_minutes: 90 });
+    const { id } = await post(API, { shape, region: "us", rootfs: "devbox:1", name: uniqueName(label), timeout_minutes: 90 });
     return { id };
   },
 

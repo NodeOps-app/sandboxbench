@@ -30,8 +30,8 @@ The sandboxes cost money at the provider.
 
 For CreateOS, set `CREATEOS_API_KEY` in `.env` and run
 `node harness/check-adapter.ts createos` for a short live check. Run the suites
-with `node harness/bench.ts createos`. Each sandbox uses `devbox:1` on
-`s-4vcpu-8gb` and expires after 90 minutes if cleanup fails.
+with `node harness/bench.ts createos`. Each sandbox runs in the US region
+using `devbox:1` on `s-4vcpu-8gb` and expires after 90 minutes if cleanup fails.
 
 Then look at the results:
 
