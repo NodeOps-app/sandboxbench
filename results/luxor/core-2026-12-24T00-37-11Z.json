@@ -1,0 +1,62 @@
+{
+  "provider": "luxor",
+  "suite": "core",
+  "started_at": "2026-12-24T00:37:11Z",
+  "size": "4 vCPU / 8 GiB, 20 GiB disk",
+  "region": null,
+  "api": { "create_ms": 382.2, "ready_ms": 457.2, "delete_ms": 119.3 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 6.9,
+    "machine": {
+      "os": "Ubuntu 24.04.5 LTS",
+      "kernel": "6.18.67",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "AMD EPYC 9575F 64-Core Processor (Turin, Zen 5)",
+        "brand": "AMD EPYC 9575F 64-Core Processor",
+        "brand_generic": false,
+        "vendor": "AuthenticAMD",
+        "family": 26,
+        "model": 2,
+        "stepping": 1,
+        "microcode": "0x1000065",
+        "uarch": "Zen 5",
+        "codename": "Turin",
+        "line": "AMD EPYC 9005",
+        "hypervisor": "KVMKVMKVM",
+        "l2_kb": 1024,
+        "l3_kb": 32768,
+        "features": ["avx2", "sha_ni"],
+        "measured_ghz": 4.97,
+        "reported_mhz": 3299.996
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 0,
+      "memory_bytes": 8370634752,
+      "memory_limit_bytes": 0,
+      "swap_bytes": 8589930496,
+      "disk_type": "ext4",
+      "disk_gb": 21.04,
+      "disk_free_gb": 17.37,
+      "cgroup_version": 2,
+      "clocksource": "tsc",
+      "uptime_s": 3.06,
+      "root": false,
+      "sudo": true,
+      "docker": false,
+      "kvm": false,
+      "systemd": true
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 81.38,
+      "round_ms_min": 73.89,
+      "round_ms_max": 90.39,
+      "parts_ms": { "compress": 32.93, "parse": 13.45, "search": 22, "sort": 12.51 },
+      "checksum": 2597509
+    }
+  }
+}

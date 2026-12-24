@@ -1,0 +1,164 @@
+{
+  "provider": "heaven",
+  "suite": "hardware",
+  "started_at": "2026-12-24T00:21:07Z",
+  "size": "medium (4 vCPU / 8 GiB, 50 GiB disk)",
+  "region": null,
+  "api": { "create_ms": 834.1, "ready_ms": 1174.1, "delete_ms": 436.3, "round_trip_ms": { "n": 10, "min": 130.4, "p50": 143.1, "p95": 234.3, "max": 294.2 } },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 170.3,
+    "machine": {
+      "os": "Ubuntu 26.04.1 LTS",
+      "kernel": "7.0.0-48-generic",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "AMD Ryzen 9 9900X 12-Core Processor (Granite Ridge, Zen 5)",
+        "brand": "AMD Ryzen 9 9900X 12-Core Processor",
+        "brand_generic": false,
+        "vendor": "AuthenticAMD",
+        "family": 26,
+        "model": 68,
+        "stepping": 0,
+        "microcode": "0x1000065",
+        "uarch": "Zen 5",
+        "codename": "Granite Ridge",
+        "line": "AMD Ryzen 9000 / EPYC 4005",
+        "hypervisor": "KVMKVMKVM",
+        "l2_kb": 1024,
+        "l3_kb": 32768,
+        "features": ["avx2", "avx512f", "avx512_bf16", "avx512_vp2intersect", "avx_vnni", "sha_ni", "vaes", "vpclmulqdq"],
+        "measured_ghz": 5.53,
+        "reported_mhz": 4391.756
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 0,
+      "memory_bytes": 8321642496,
+      "memory_limit_bytes": 0,
+      "swap_bytes": 0,
+      "disk_type": "ext4",
+      "disk_gb": 52.52,
+      "disk_free_gb": 48.01,
+      "cgroup_version": 2,
+      "clocksource": "tsc",
+      "uptime_s": 6.86,
+      "root": true,
+      "sudo": true,
+      "docker": true,
+      "docker_version": "29.1.3",
+      "kvm": false,
+      "systemd": true
+    },
+    "one_core": {
+      "rounds": 40,
+      "round_ms": 72.91,
+      "round_ms_min": 70.61,
+      "round_ms_max": 81.1,
+      "parts_ms": { "compress": 30, "parse": 11.46, "search": 19.83, "sort": 11.16 },
+      "checksum": 2597509
+    },
+    "cpu": {
+      "threads": 4,
+      "seconds": 120,
+      "units_per_s_one_thread": 162536,
+      "units_per_s_all_threads": 642688,
+      "scaling": 0.989,
+      "steadiness": 0.998,
+      "trend": 1,
+      "lost_pct": 0.309,
+      "lost_in_sandbox_pct": 0.072,
+      "lost_to_host_pct": 0.237,
+      "stalls": {
+        "lost_pct": 0.243,
+        "worst_ms": 3.08,
+        "count": { "0.2-1ms": 1548, "1-5ms": 165, "100ms+": 0, "20-100ms": 0, "5-20ms": 0 },
+        "per_second_pct": [0.11, 0.23, 0.14, 0.17, 0.08, 0.14, 0.09, 0.42, 0.27, 0.18, 0.12, 0.17, 0.27, 0.46, 0.28, 0.15, 0.19, 0.3, 0.3, 0.29, 0.26, 0.34, 0.33, 0.28, 0.22, 0.33, 0.16, 0.32, 0.19, 0.28, 0.26, 0.24, 0.17, 0.28, 0.13, 0.3, 0.28, 0.29, 0.25, 0.36, 0.17, 0.36, 0.14, 0.14, 0.09, 0.09, 0.18, 0.22, 0.41, 0.27, 0.2, 0.21, 0.19, 0.2, 0.32, 0.19, 0.19, 0.22, 0.17, 0.37, 0.19, 0.34, 0.32, 0.2, 0.27, 0.25, 0.16, 0.22, 0.25, 0.25, 0.31, 0.33, 0.18, 0.31, 0.32, 0.26, 0.17, 0.35, 0.15, 0.32, 0.15, 0.35, 0.2, 0.2, 0.36, 0.18, 0.3, 0.13, 0.19, 0.09, 0.29, 0.31, 0.26, 0.18, 0.31, 0.31, 0.21, 0.36, 0.24, 0.27, 0.21, 0.31, 0.1, 0.41, 0.19, 0.29, 0.34, 0.19, 0.26, 0.28, 0.21, 0.34, 0.41, 0.28, 0.21, 0.16, 0.19, 0.25, 0.25, 0.24]
+      },
+      "steal_pct": 0.081,
+      "throttled_pct": null
+    },
+    "spawn_ms": { "n": 200, "min": 0.322, "p50": 0.341, "p95": 0.383, "p99": 0.473, "max": 0.835, "mean": 0.349 },
+    "memory": {
+      "copy_gb_s_one_thread": 47.07,
+      "copy_gb_s_all_threads": 49.39,
+      "fill": { "limit_bytes": 8321642496, "target_pct": 85, "reached_bytes": 7073396121, "outcome": "ok", "seconds": 1.62, "first_gb_s": 6.25, "slowest_gb_s": 5.37 }
+    },
+    "disk": {
+      "type": "ext4",
+      "direct": true,
+      "file_mb": 1024,
+      "write_mb_s": 2885.1,
+      "read_mb_s": 3351,
+      "random_read": { "iops": 16398, "us": { "n": 65536, "min": 35.937, "p50": 58.771, "p95": 69.931, "p99": 87.45, "max": 514.805, "mean": 61.029 } },
+      "random_write": { "iops": 28784, "us": { "n": 65536, "min": 27.612, "p50": 31.619, "p95": 39.915, "p99": 52.869, "max": 2405.256, "mean": 33.604 } },
+      "random_read_qd16_iops": 81110,
+      "random_write_qd16_iops": 96147,
+      "fsync_us": { "n": 20000, "min": 133.37, "p50": 164.248, "p95": 203.402, "p99": 219.842, "max": 2480.067, "mean": 170.684 },
+      "small_files": { "files": 20000, "create_ms": 165.1, "sync_ms": 57, "stat_ms": 28.1, "delete_ms": 122.4 }
+    },
+    "network": {
+      "location": "CDG",
+      "country": "FR",
+      "ipv6": false,
+      "resolver": "1.1.1.1",
+      "dns_ms": {
+        "github.com": { "n": 5, "min": 5.476, "p50": 6.005, "p95": 10.806, "p99": 11.692, "max": 11.913, "mean": 7.105 },
+        "pypi.org": { "n": 5, "min": 5.525, "p50": 5.935, "p95": 6.187, "p99": 6.227, "max": 6.237, "mean": 5.904 },
+        "registry-1.docker.io": { "n": 5, "min": 6.096, "p50": 7.154, "p95": 7.527, "p99": 7.557, "max": 7.564, "mean": 6.973 },
+        "registry.npmjs.org": { "n": 5, "min": 5.923, "p50": 6.285, "p95": 6.659, "p99": 6.681, "max": 6.686, "mean": 6.29 }
+      },
+      "registries": [
+        {
+          "name": "npm",
+          "url": "https://registry.npmjs.org/react/latest",
+          "dns_ms": { "n": 5, "min": 5.8, "p50": 6.57, "p95": 6.694, "p99": 6.696, "max": 6.697, "mean": 6.448 },
+          "connect_ms": { "n": 5, "min": 5.029, "p50": 5.059, "p95": 5.441, "p99": 5.505, "max": 5.521, "mean": 5.152 },
+          "tls_ms": { "n": 5, "min": 7.134, "p50": 7.915, "p95": 7.988, "p99": 7.997, "max": 7.999, "mean": 7.753 },
+          "first_byte_ms": { "n": 5, "min": 33.275, "p50": 36.292, "p95": 39.692, "p99": 39.847, "max": 39.886, "mean": 36.844 },
+          "errors": 0
+        },
+        {
+          "name": "pypi",
+          "url": "https://pypi.org/simple/requests/",
+          "dns_ms": { "n": 5, "min": 5.608, "p50": 5.78, "p95": 5.962, "p99": 5.966, "max": 5.967, "mean": 5.791 },
+          "connect_ms": { "n": 5, "min": 3.173, "p50": 3.232, "p95": 3.34, "p99": 3.36, "max": 3.365, "mean": 3.247 },
+          "tls_ms": { "n": 5, "min": 5.283, "p50": 5.452, "p95": 5.565, "p99": 5.571, "max": 5.572, "mean": 5.445 },
+          "first_byte_ms": { "n": 5, "min": 18.246, "p50": 18.507, "p95": 18.872, "p99": 18.879, "max": 18.881, "mean": 18.57 },
+          "errors": 0
+        },
+        {
+          "name": "github",
+          "url": "https://github.com/robots.txt",
+          "dns_ms": { "n": 5, "min": 5.697, "p50": 5.761, "p95": 6.439, "p99": 6.544, "max": 6.57, "mean": 5.93 },
+          "connect_ms": { "n": 5, "min": 8.645, "p50": 8.845, "p95": 14.111, "p99": 15.152, "max": 15.412, "mean": 10.096 },
+          "tls_ms": { "n": 5, "min": 10.519, "p50": 10.759, "p95": 15.771, "p99": 16.766, "max": 17.015, "mean": 11.938 },
+          "first_byte_ms": { "n": 5, "min": 35.414, "p50": 37.188, "p95": 52.227, "p99": 55.196, "max": 55.938, "mean": 40.36 },
+          "errors": 0
+        },
+        {
+          "name": "dockerhub",
+          "url": "https://registry-1.docker.io/v2/",
+          "dns_ms": { "n": 5, "min": 5.757, "p50": 6.356, "p95": 6.546, "p99": 6.552, "max": 6.554, "mean": 6.218 },
+          "connect_ms": { "n": 5, "min": 86.397, "p50": 87.675, "p95": 88.085, "p99": 88.108, "max": 88.114, "mean": 87.523 },
+          "tls_ms": { "n": 5, "min": 87.544, "p50": 88.901, "p95": 89.188, "p99": 89.204, "max": 89.208, "mean": 88.675 },
+          "first_byte_ms": { "n": 5, "min": 268.973, "p50": 275.233, "p95": 277.226, "p99": 277.598, "max": 277.691, "mean": 274.352 },
+          "errors": 0
+        }
+      ],
+      "download": [
+        { "name": "cloudflare", "url": "https://speed.cloudflare.com/__down?bytes=75000000", "bytes": 75000000, "seconds": 0.65, "mbps": 918.6 },
+        {
+          "name": "github-release",
+          "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep-14.1.1-x86_64-unknown-linux-musl.tar.gz",
+          "bytes": 2566310,
+          "seconds": 0.03,
+          "mbps": 678.6
+        },
+        { "name": "go-toolchain", "url": "https://dl.google.com/go/go1.24.5.linux-amd64.tar.gz", "bytes": 78563580, "seconds": 0.69, "mbps": 906.3 }
+      ],
+      "upload": [{ "name": "cloudflare", "url": "https://speed.cloudflare.com/__up", "bytes": 26214400, "seconds": 0.29, "mbps": 734.8 }]
+    }
+  }
+}

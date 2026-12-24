@@ -1,0 +1,63 @@
+{
+  "provider": "heaven",
+  "suite": "core",
+  "started_at": "2026-12-24T00:30:33Z",
+  "size": "medium (4 vCPU / 8 GiB, 50 GiB disk)",
+  "region": null,
+  "api": { "create_ms": 380.8, "ready_ms": 516.4, "delete_ms": 241.4 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 6.5,
+    "machine": {
+      "os": "Ubuntu 26.04.1 LTS",
+      "kernel": "7.0.0-48-generic",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "AMD Ryzen 9 9900X 12-Core Processor (Granite Ridge, Zen 5)",
+        "brand": "AMD Ryzen 9 9900X 12-Core Processor",
+        "brand_generic": false,
+        "vendor": "AuthenticAMD",
+        "family": 26,
+        "model": 68,
+        "stepping": 0,
+        "microcode": "0x1000065",
+        "uarch": "Zen 5",
+        "codename": "Granite Ridge",
+        "line": "AMD Ryzen 9000 / EPYC 4005",
+        "hypervisor": "KVMKVMKVM",
+        "l2_kb": 1024,
+        "l3_kb": 32768,
+        "features": ["avx2", "avx512f", "avx512_bf16", "avx512_vp2intersect", "avx_vnni", "sha_ni", "vaes", "vpclmulqdq"],
+        "measured_ghz": 5.53,
+        "reported_mhz": 4391.756
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 0,
+      "memory_bytes": 8321642496,
+      "memory_limit_bytes": 0,
+      "swap_bytes": 0,
+      "disk_type": "ext4",
+      "disk_gb": 52.52,
+      "disk_free_gb": 48.01,
+      "cgroup_version": 2,
+      "clocksource": "tsc",
+      "uptime_s": 5.31,
+      "root": true,
+      "sudo": true,
+      "docker": true,
+      "docker_version": "29.1.3",
+      "kvm": false,
+      "systemd": true
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 72.09,
+      "round_ms_min": 69.01,
+      "round_ms_max": 81.32,
+      "parts_ms": { "compress": 30.09, "parse": 11.45, "search": 19.06, "sort": 11.3 },
+      "checksum": 2597509
+    }
+  }
+}
