@@ -7,6 +7,8 @@ const KEYS: Record<string, string[]> = {
   daytona: ["DAYTONA_API_KEY"],
   e2b: ["E2B_API_KEY"],
   freestyle: ["FREESTYLE_API_KEY"],
+  heaven: ["HEAVEN_API_KEY"],
+  luxor: ["LUXOR_API_KEY"],
   modal: ["MODAL_TOKEN_ID", "MODAL_TOKEN_SECRET"],
   namespace: ["NAMESPACE_TOKEN"],
   sprites: ["FLY_API_TOKEN"],

@@ -48,6 +48,8 @@ jobs:
           DAYTONA_API_KEY: ${{ secrets.DAYTONA_API_KEY }}
           E2B_API_KEY: ${{ secrets.E2B_API_KEY }}
           FREESTYLE_API_KEY: ${{ secrets.FREESTYLE_API_KEY }}
+          HEAVEN_API_KEY: ${{ secrets.HEAVEN_API_KEY }}
+          LUXOR_API_KEY: ${{ secrets.LUXOR_API_KEY }}
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
           NAMESPACE_TOKEN: ${{ secrets.NAMESPACE_TOKEN }}

@@ -25,6 +25,8 @@ export const PRICES: Record<string, Price> = {
   sprites: { hour: 0, cpuHour: 0.0385, gbHour: 0.021875, stopped: 0.000027 * MONTH, source: "https://fly.io/sprites/" },
   blaxel: { hour: GB * 0.0000115 * 3600, stopped: 0.2, source: "https://blaxel.ai/pricing" },
   freestyle: { hour: CPUS * 0.04032 + GB * 0.0129, monthly: 50, stopped: 0.000086 * MONTH, source: "https://www.freestyle.sh/docs/vms/pricing-and-limits" },
+  heaven: { hour: 0.0324, stopped: 0, source: "https://heaven.dev/docs/spending" },
+  luxor: { hour: (CPUS * 0.000014 + GB * 0.0000045) * 3600, stopped: 0.2, source: "https://luxor.ai/docs/pricing" },
   namespace: { hour: 0.004 * 60, minutes: true, stopped: "not listed", source: "https://namespace.so/pricing" },
 };
 
