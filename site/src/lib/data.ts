@@ -34,6 +34,8 @@ export interface Missing {
   text: string;
 }
 export interface BoardData {
+  /** When the newest run started. */
+  updated: string | null;
   providers: Provider[];
   benches: BenchData[];
   facts: { label: string; values: Record<string, string | boolean | null> }[];
@@ -395,6 +397,7 @@ function problems(p: string): string[] {
 export function boardData(): BoardData {
   const perProvider = <T>(get: (p: string) => T) => Object.fromEntries(ids.map((p) => [p, get(p)])) as Record<string, T>;
   return {
+    updated,
     providers,
     benches: BENCHES.map(({ parts: of, more = [], main, ...bench }) => {
       const rest = [...(of ?? []), ...more];

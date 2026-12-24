@@ -2,10 +2,12 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/ho
 import type { BoardData } from "../lib/data.ts";
 import { fmt, planFor, Race, rankOf, replaySpeed, say, unitOf, type Plan } from "../lib/race.ts";
 import { COLORS, Pile } from "../lib/sand.ts";
+import Quote from "./Quote.tsx";
 import { Logo, mainLabel, name, Facts, type Sel } from "./shared.tsx";
 import Table from "./Table.tsx";
 
 const list = new Intl.ListFormat("en");
+const day = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
 const nth = (n: number) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th")}`;
 function headline(plan: Plan, picks: string[], called: (id: string) => string): string {
   const m = plan.measure;
@@ -58,6 +60,7 @@ export default function Sandbox({ data }: { data: BoardData }) {
   const clock = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLHeadingElement>(null);
   const about = useRef<HTMLDialogElement>(null);
+  const quote = useRef<HTMLDialogElement>(null);
   const race = useRef<Race | null>(null);
   const now = useRef(plan);
   const poured = useRef(-1);
@@ -185,23 +188,25 @@ export default function Sandbox({ data }: { data: BoardData }) {
     return () => removeEventListener("resize", size);
   }, [title, live, view]);
 
-  useEffect(() => {
-    if (!live) return;
-    const url = new URL(location.href);
+  const address = (from: string) => {
+    const url = new URL(from);
     const set = (k: string, v?: string) => (v ? url.searchParams.set(k, v) : url.searchParams.delete(k));
     set("bench", sel.bench === benches[0].id ? "" : sel.bench);
     set("step", sel.by ?? sel.steps.join(","));
     set("vs", picks.join(","));
     set("view", view === "table" ? view : "");
     url.hash = "";
-    history.replaceState(null, "", url.href.replaceAll("%2C", ","));
+    return url.href.replaceAll("%2C", ",");
+  };
+  useEffect(() => {
+    if (live) history.replaceState(null, "", address(location.href));
   }, [sel, picks, view, live]);
 
   const go = (id: string) => setSel({ bench: id, steps: [] });
   const turn = (d: number) => go(benches[(benches.indexOf(bench) + d + benches.length) % benches.length].id);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || about.current?.open) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || about.current?.open || quote.current?.open) return;
       const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (!d) return;
       e.preventDefault();
@@ -241,6 +246,9 @@ export default function Sandbox({ data }: { data: BoardData }) {
   const m = plan.measure;
   const best = plan.lanes.find((l) => l.id === plan.best[0])?.value ?? 0;
   const pair = picks.length <= 2 ? picks : [];
+  const parts = sel.by ? [m.label] : (bench.steps ?? []).filter((s) => sel.steps.includes(s.key)).map((s) => s.label);
+  const main = bench === benches[0];
+  const tested = !parts.length ? (main ? "Overall" : name(bench)) : main ? parts.join(", ") : `${name(bench)} (${parts.join(", ")})`;
   const extra = bench.more.filter((x) => !bench.steps?.some((s) => s.key === x.key));
   const first = byId(picks[0] ?? providers[0].id);
 
@@ -255,8 +263,14 @@ export default function Sandbox({ data }: { data: BoardData }) {
       <a href="/data.json">Raw data</a>
     </div>
   );
+  const heads = pair.length > 0 && (
+    <div class={`heads n${pair.length}`}>
+      {pair.map((id) => <button key={id} type="button" onClick={() => pick(id)} aria-label={`Deselect ${called(id)}`} title={called(id)}><Logo p={byId(id)} /></button>)}
+    </div>
+  );
   const rail = view === "sand" && (
       <aside class="rail">
+        {heads}
         <nav aria-label="Benchmarks" data-picks={pair.length || undefined}>
           {benches.map((b) => {
             const p = planFor({ bench: b, steps: [] }, providers);
@@ -281,9 +295,13 @@ export default function Sandbox({ data }: { data: BoardData }) {
             );
           })}
         </nav>
-        {picks.length === 1 && (
+        {picks.length === 1 && <>
+          <select class="compare" aria-label={`Compare ${first.name} with`} value="" onChange={(e) => setPicks([first.id, e.currentTarget.value])}>
+            <option value="" disabled>Compare with…</option>
+            {providers.filter((p) => p !== first).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+          </select>
           <Facts p={first} data={data} />
-        )}
+        </>}
         {links}
       </aside>
   );
@@ -301,11 +319,10 @@ export default function Sandbox({ data }: { data: BoardData }) {
             <button type="button" aria-pressed={view === "sand"} onClick={() => setView("sand")}>Sand</button>
             <button type="button" aria-pressed={view === "table"} onClick={() => setView("table")}>Table</button>
           </div>
-          {view === "sand" && pair.length > 0 && (
-            <div class={`heads n${pair.length}`}>
-              {pair.map((id) => <button key={id} type="button" onClick={() => pick(id)} aria-label={`Deselect ${called(id)}`} title={called(id)}><Logo p={byId(id)} /></button>)}
-            </div>
-          )}
+          <select class="test" aria-label="Benchmark" value={bench.id} onChange={(e) => go(e.currentTarget.value)}>
+            {benches.map((b) => <option key={b.id} value={b.id}>{name(b)}</option>)}
+          </select>
+          {view === "sand" && heads}
         </div>
         {rail}
       </div>
@@ -339,6 +356,7 @@ export default function Sandbox({ data }: { data: BoardData }) {
             </div>
             <button type="button" class="pour" onClick={() => setPour(pour + 1)}>Replay</button>
           </>}
+          <button type="button" class="cite" onClick={() => quote.current?.showModal()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v8q0 5-5 6v-3q2-1 2-3H4ZM13 5h7v8q0 5-5 6v-3q2-1 2-3h-4Z" /></svg>Quote this</button>
         </div>
       </div>
 
@@ -396,6 +414,10 @@ export default function Sandbox({ data }: { data: BoardData }) {
           <p>Every provider gets 4 vCPU and 8 GB and runs the same versions of everything. Results are the median of all runs.</p>
         </div>
       </dialog>
+      <Quote
+        box={quote} data={data} bench={bench.id} setBench={go} picks={picks} setPicks={setPicks} link={address("https://sandboxben.ch/")}
+        text={`${tested}: ${headline(plan, picks, called)}. SandboxBench${data.updated ? `, ${day.format(new Date(data.updated))}` : ""}`}
+      />
     </main>
   );
 }
