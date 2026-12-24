@@ -28,6 +28,11 @@ node harness/bench.ts e2b     # or several names, or "all"
 `--suites tasks,resume` picks suites and `--runs 1` changes the number of runs.
 The sandboxes cost money at the provider.
 
+For CreateOS, set `CREATEOS_API_KEY` in `.env` and run
+`node harness/check-adapter.ts createos` for a short live check. Run the suites
+with `node harness/bench.ts createos`. Each sandbox uses `devbox:1` on
+`s-4vcpu-8gb` and expires after 90 minutes if cleanup fails.
+
 Then look at the results:
 
 ```sh

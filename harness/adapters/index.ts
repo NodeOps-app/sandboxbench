@@ -4,6 +4,7 @@ import type { Adapter } from "./types.ts";
 const KEYS: Record<string, string[]> = {
   blaxel: ["BL_API_KEY", "BL_WORKSPACE"],
   boat: ["BOAT_API_KEY"],
+  createos: ["CREATEOS_API_KEY"],
   daytona: ["DAYTONA_API_KEY"],
   e2b: ["E2B_API_KEY"],
   freestyle: ["FREESTYLE_API_KEY"],

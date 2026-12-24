@@ -202,6 +202,7 @@ const hourPrice: Get = (p) => {
 };
 function stoppedPrice(p: string): string {
   const s = PRICES[p]?.stopped ?? "not listed";
+  if (typeof s === "object") return `$${s.hour.toFixed(4)} per hour (memory and disk)`;
   return typeof s === "string" ? s : s ? `$${s.toFixed(2)} per GB a month` : "free";
 }
 

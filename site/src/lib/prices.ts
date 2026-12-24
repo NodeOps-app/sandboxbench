@@ -9,14 +9,17 @@ export interface Price {
   /** Billed per minute, at least 1. Up to 15 s over is free. */
   minutes?: boolean;
   monthly?: number;
-  stopped: number | "not listed" | "can't stop";
+  stopped: number | { hour: number } | "not listed" | "can't stop";
   source: string;
 }
 const MONTH = 730; // hours
 export const CPUS = 4;
 const GB = 8;
+// CreateOS keeps the full memory allocation and default 10 GB disk while paused.
+const createosPaused = GB * 0.01159025 + 10 * 0.0001584;
 export const PRICES: Record<string, Price> = {
   boat: { hour: 0.036, monthly: 20, stopped: 0, source: "https://docs.boat.dev/pricing" },
+  createos: { hour: CPUS * 0.03616363 + createosPaused, stopped: { hour: createosPaused }, source: "https://createos.sh/pricing/sandbox" },
   e2b: { hour: (CPUS * 0.000014 + GB * 0.0000045) * 3600, stopped: 0, source: "https://e2b.dev/pricing" },
   daytona: { hour: CPUS * 0.0504 + GB * 0.0162, stopped: 0.000108 * MONTH, source: "https://www.daytona.io/pricing" },
   // Bills the CPU and memory we request, or more if more is used. Each busy vCPU counts as a core.

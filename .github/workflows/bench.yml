@@ -45,6 +45,7 @@ jobs:
           BL_API_KEY: ${{ secrets.BL_API_KEY }}
           BL_WORKSPACE: ${{ secrets.BL_WORKSPACE }}
           BOAT_API_KEY: ${{ secrets.BOAT_API_KEY }}
+          CREATEOS_API_KEY: ${{ secrets.CREATEOS_API_KEY }}
           DAYTONA_API_KEY: ${{ secrets.DAYTONA_API_KEY }}
           E2B_API_KEY: ${{ secrets.E2B_API_KEY }}
           FREESTYLE_API_KEY: ${{ secrets.FREESTYLE_API_KEY }}
