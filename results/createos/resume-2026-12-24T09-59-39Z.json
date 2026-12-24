@@ -1,0 +1,67 @@
+{
+  "provider": "createos",
+  "suite": "resume",
+  "started_at": "2026-12-24T09:59:39Z",
+  "size": "s-4vcpu-8gb (4 vCPU / 8 GiB)",
+  "region": "us",
+  "api": { "create_ms": 325.1, "ready_ms": 533.6, "delete_ms": 19.3 },
+  "result": {
+    "how": "stop",
+    "away_minutes": 2,
+    "setup": [
+      {
+        "name": "setup_base",
+        "status": "ok",
+        "started_at": "2026-12-24T09:59:41.649Z",
+        "seconds": 0.02,
+        "cpu_pct": { "user": 0, "system": 22.2, "iowait": 11.1, "steal": 0, "idle": 66.7 }
+      },
+      {
+        "name": "setup_node",
+        "status": "ok",
+        "started_at": "2026-12-24T09:59:41.687Z",
+        "seconds": 4.47,
+        "cpu_pct": { "user": 10.9, "system": 24.2, "iowait": 0.5, "steal": 2, "idle": 62.3 }
+      },
+      {
+        "name": "web_install",
+        "status": "ok",
+        "started_at": "2026-12-24T09:59:46.166Z",
+        "seconds": 4.69,
+        "cpu_pct": { "user": 17.8, "system": 56.1, "iowait": 0.7, "steal": 4.5, "idle": 20.9 }
+      },
+      {
+        "name": "setup_postgres",
+        "status": "ok",
+        "started_at": "2026-12-24T09:59:50.873Z",
+        "seconds": 0.86,
+        "cpu_pct": { "user": 14.5, "system": 16.9, "iowait": 2.4, "steal": 0.5, "idle": 65.7 }
+      },
+      {
+        "name": "postgres_start",
+        "status": "ok",
+        "started_at": "2026-12-24T09:59:51.746Z",
+        "seconds": 0.59,
+        "cpu_pct": { "user": 10.2, "system": 11.4, "iowait": 1.6, "steal": 0.4, "idle": 76.3 }
+      },
+      {
+        "name": "postgres_load",
+        "status": "ok",
+        "started_at": "2026-12-24T09:59:52.344Z",
+        "seconds": 5.35,
+        "cpu_pct": { "user": 13.7, "system": 14.1, "iowait": 1.2, "steal": 1.4, "idle": 69.5 }
+      },
+      {
+        "name": "app_start",
+        "status": "ok",
+        "started_at": "2026-12-24T09:59:57.703Z",
+        "seconds": 4.11,
+        "cpu_pct": { "user": 38, "system": 16.6, "iowait": 0, "steal": 1.8, "idle": 43.6 }
+      }
+    ],
+    "cycles": [
+      { "away_ms": 38173.9, "sandbox_ms": 27024, "back_ms": 28394.1, "restarted": [] },
+      { "away_ms": 39239.9, "sandbox_ms": null, "back_ms": null, "restarted": [], "error": "createos resume: unexpected state paused" }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "provider": "createos",
+  "suite": "core",
+  "started_at": "2026-12-24T09:43:06Z",
+  "size": "s-4vcpu-8gb (4 vCPU / 8 GiB)",
+  "region": "us",
+  "api": { "create_ms": 301, "ready_ms": 449.8, "delete_ms": 15.2 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 8.7,
+    "machine": {
+      "os": "Ubuntu 24.04.4 LTS",
+      "kernel": "7.3.1",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "AMD Ryzen 9000 / EPYC 4005 (Granite Ridge, Zen 5)",
+        "brand": "AMD EPYC",
+        "brand_generic": true,
+        "vendor": "AuthenticAMD",
+        "family": 26,
+        "model": 68,
+        "stepping": 0,
+        "microcode": "0x1000065",
+        "uarch": "Zen 5",
+        "codename": "Granite Ridge",
+        "line": "AMD Ryzen 9000 / EPYC 4005",
+        "hypervisor": "KVMKVMKVM",
+        "l2_kb": 1024,
+        "l3_kb": 98304,
+        "features": ["avx2", "avx512_bf16", "avx512_vp2intersect", "avx_vnni", "sha_ni", "vaes", "vpclmulqdq"],
+        "measured_ghz": 5.15,
+        "reported_mhz": 4691.2
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 0,
+      "memory_bytes": 8350650368,
+      "memory_limit_bytes": 0,
+      "swap_bytes": 0,
+      "disk_type": "overlay",
+      "disk_gb": 10.53,
+      "disk_free_gb": 10.51,
+      "cgroup_version": 2,
+      "clocksource": "tsc",
+      "uptime_s": 3.18,
+      "root": true,
+      "sudo": false,
+      "docker": true,
+      "docker_version": "29.8.2",
+      "kvm": false,
+      "systemd": false
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 81.82,
+      "round_ms_min": 74.67,
+      "round_ms_max": 99.34,
+      "parts_ms": { "compress": 31.97, "parse": 12.18, "search": 24.93, "sort": 12.47 },
+      "checksum": 2597509
+    }
+  }
+}
