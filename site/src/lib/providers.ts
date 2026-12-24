@@ -13,6 +13,7 @@ const PROVIDERS: Record<string, Omit<Provider, "id">> = {
   e2b: { name: "E2B", url: "https://e2b.dev", plan: "4 vCPU, 8 GB", logo: "e2b.png" },
   freestyle: { name: "Freestyle", url: "https://freestyle.sh", plan: "ubuntu, 4 vCPU, 8 GiB", logo: "freestyle.png" },
   heaven: { name: "Heaven", url: "https://heaven.dev", plan: "medium, 4 vCPU, 8 GiB", logo: "heaven.svg" },
+  instabox: { name: "InstaBox", url: "https://instabox.sh", plan: "agent-browser, 4 vCPU, 8 GiB", logo: "instabox.svg" },
   luxor: { name: "Luxor", url: "https://luxor.ai", plan: "4 vCPU, 8 GiB", logo: "luxor.svg" },
   modal: { name: "Modal", url: "https://modal.com", plan: "4 vCPU, 8 GiB", logo: "modal.svg" },
   namespace: { name: "Namespace", url: "https://namespace.so", plan: "Devbox, 4 vCPU, 8 GB", logo: "namespace.svg" },

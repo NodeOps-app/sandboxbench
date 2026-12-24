@@ -359,7 +359,7 @@ const BENCHES: Bench[] = [
 const CITY: Record<string, string> = {
   AMS: "Amsterdam", ARN: "Stockholm", ATL: "Atlanta", BOM: "Mumbai", CDG: "Paris", CMH: "Columbus", DEN: "Denver", DFW: "Dallas", DUB: "Dublin", EWR: "Newark", FRA: "Frankfurt",
   GRU: "São Paulo", HEL: "Helsinki", HKG: "Hong Kong", IAD: "Washington DC", IAH: "Houston", ICN: "Seoul", LAX: "Los Angeles", LHR: "London", MAD: "Madrid", MIA: "Miami",
-  MRS: "Marseille", MUC: "Munich", NRT: "Tokyo", ORD: "Chicago", PDX: "Portland", PHX: "Phoenix", SEA: "Seattle", SIN: "Singapore", SJC: "San Jose", SYD: "Sydney", WAW: "Warsaw", YYZ: "Toronto",
+  MRS: "Marseille", MUC: "Munich", NRT: "Tokyo", ORD: "Chicago", PDX: "Portland", PHX: "Phoenix", SEA: "Seattle", SIN: "Singapore", SJC: "San Jose", STL: "St. Louis", SYD: "Sydney", WAW: "Warsaw", YYZ: "Toronto",
 };
 const REGION: Record<string, string> = { eu: "Europe", us: "United States" };
 function location(p: string): string | null {
